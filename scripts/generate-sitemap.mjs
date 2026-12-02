@@ -49,7 +49,7 @@ export function writeSitemap() {
   for (const p of posts) push(`${BASE}/blog/${p.slug}`, p.date, "monthly", "0.7");
   push(`${BASE}/terms`, "2026-11-07", "monthly", "0.3");
   push(`${BASE}/privacy-policy`, "2026-04-25", "monthly", "0.3");
-  push(`${BASE}/tokusho`, "2026-11-07", "monthly", "0.3");
+  push(`${BASE}/tokusho`, "2026-12-02", "monthly", "0.3");
 
   const body = urls
     .map(
