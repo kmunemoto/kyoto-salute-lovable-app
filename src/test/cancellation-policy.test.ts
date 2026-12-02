@@ -140,19 +140,24 @@ describe("予約の変更・キャンセル（前日23:59まで・当日は1回�
   it("利用規約・特商法にも、新しいルールが書いてあり、最終更新日も新しい", () => {
     const terms = read("src/pages/Terms.tsx");
     const tokusho = read("src/pages/Tokusho.tsx");
+    // 最終更新日は、このルールを入れた日（2026-11-07）以降。あとで別の理由で上がってもよい
+    const updatedOn = (src: string) => {
+      const m = src.match(/最終更新日：(\d{4})年(\d{1,2})月(\d{1,2})日/);
+      return m ? `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}` : "";
+    };
     expect(terms).toContain("予約日の前日23時59分までに専用アプリからお手続きいただいた場合、セッションを消化しないものとします");
     expect(terms).toContain("予約日の当日（0時以降）の変更・キャンセル、および予約日当日にご来店がない場合は、1回分のセッションを消化したものとして取り扱います");
     expect(terms).toContain("当日に予約の日程を変更する場合も、変更前の予約を消化したものとして取り扱います");
     expect(terms).toContain("当日に予約の日程を変更する場合も、変更前の予約を消化したものとして取り扱います。ただし、同じ日のうちに、予約より後ろの時間へ専用アプリから変更する場合（予約の開始時刻までに限ります）は、セッションを消化しないものとします。");
     expect(terms).toContain("振替の予約は、空き状況に応じて先着順で承ります");
     expect(terms).toContain("当ジムの都合により予約の変更をお願いする場合は、セッションを消化したものとして取り扱いません");
-    expect(terms).toContain("最終更新日：2026年11月7日");
+    expect(updatedOn(terms) >= "2026-11-07", `利用規約の最終更新日 ${updatedOn(terms)}`).toBe(true);
     expect(tokusho).toContain("予約日の前日23:59までに専用アプリからお手続きいただければ、セッションは消化されません");
     expect(tokusho).toContain("予約日当日（0:00以降）の変更・キャンセル、および予約日当日にご来店がない場合は、1回分のセッションを消化した扱いとなります");
     expect(tokusho).toContain("当日に日程を変更する場合も、変更前の予約が消化扱いとなります");
     expect(tokusho).toContain("同じ日の中で、予約より後ろの時間への変更は、予約の開始時刻までに専用アプリからお手続きいただければ、消化扱いとなりません。");
     expect(tokusho).toContain("振替の予約は、空き状況に応じて先着順で承ります");
-    expect(tokusho).toContain("最終更新日：2026年11月7日");
+    expect(updatedOn(tokusho) >= "2026-11-07", `特商法の最終更新日 ${updatedOn(tokusho)}`).toBe(true);
   });
 
   it("ブログ自動生成の前提にも、新しいルールが書いてある", () => {
