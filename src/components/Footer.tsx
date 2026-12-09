@@ -1,12 +1,16 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useT } from "@/i18n/LanguageContext";
 import { trackCtaClick } from "@/lib/analytics";
 import { AREA_PAGES } from "@/data/area-pages";
 import { PILATES_TRIAL_PAGE } from "@/lib/booking";
+import LanguageLinks from "@/components/LanguageLinks";
+import { LANG_PATH } from "@/i18n/translations";
 
 const Footer = () => {
   const { lang, t } = useT();
   const f = t.footer;
+  const { pathname } = useLocation();
+  const onLangHome = Object.values(LANG_PATH).includes(pathname);
   return (
     <footer className="bg-footer text-footer-foreground border-t border-gold/10 px-6 py-12 pb-32 md:pb-12">
       <div className="max-w-7xl mx-auto flex flex-col items-center text-center gap-6">
@@ -37,6 +41,13 @@ const Footer = () => {
               ))}
             </div>
           )}
+          <LanguageLinks
+            current={onLangHome ? lang : undefined}
+            label={t.languageLabel}
+            listClassName="flex flex-wrap justify-center gap-x-5 gap-y-2"
+            linkClassName="text-footer-foreground/60 hover:text-gold text-xs transition-colors font-body"
+            currentClassName="text-gold text-xs font-body"
+          />
           <div className="w-12 h-px bg-gold/10" />
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <Link to="/terms" className="text-footer-foreground/45 hover:text-gold text-xs transition-colors font-body">{f.terms}</Link>

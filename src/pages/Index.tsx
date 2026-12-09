@@ -17,6 +17,7 @@ import CTASection from "@/components/CTASection";
 import Footer from "@/components/Footer";
 import MobileCTABar from "@/components/MobileCTABar";
 import { useT } from "@/i18n/LanguageContext";
+import { HTML_LANG } from "@/i18n/translations";
 
 const BASE = "https://kyoto-salute.com";
 
@@ -25,8 +26,7 @@ const Index = () => {
 
   useEffect(() => {
     document.title = t.meta.title;
-    document.documentElement.lang =
-      lang === "ja" ? "ja" : lang === "zh" ? "zh-Hans" : lang === "zhTW" ? "zh-Hant" : lang;
+    document.documentElement.lang = HTML_LANG[lang];
   }, [lang, t]);
 
   // /#features などのハッシュ付き直リンクで入ったとき、React のレンダリング後に
@@ -50,7 +50,7 @@ const Index = () => {
   return (
     <div className="min-h-screen" style={{ paddingTop: "var(--banner-offset, 0px)" }}>
       <Helmet>
-        <html lang={lang} />
+        <html lang={HTML_LANG[lang]} />
         <title>{t.meta.title}</title>
         <meta name="description" content={t.meta.description} />
         <link rel="canonical" href={`${BASE}${path}`} />
@@ -65,7 +65,7 @@ const Index = () => {
         <link rel="alternate" hrefLang="zh-Hans" href={`${BASE}/zh`} />
         <link rel="alternate" hrefLang="zh-Hant" href={`${BASE}/zh-tw`} />
         <link rel="alternate" hrefLang="ko" href={`${BASE}/ko`} />
-        <link rel="alternate" hrefLang="x-default" href={`${BASE}/`} />
+        <link rel="alternate" hrefLang="x-default" href={`${BASE}/en`} />
       </Helmet>
       <Header />
       <HeroSection />
