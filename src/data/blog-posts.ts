@@ -663,9 +663,9 @@ export const blogPosts: BlogPost[] = [
     readTime: "4 min",
     thumbnail: blogDropIn,
     metaDescription:
-      "Looking for a personal training gym in Kyoto? Salute Goshominami offers drop-in sessions for travelers. ¥8,000 per session. All sportswear provided. No membership needed. 8 min from Marutamachi Station.",
+      "Looking for a personal training gym in Kyoto? Salute Goshominami offers drop-in sessions for travelers. ¥8,000 per session. All sportswear provided. No membership needed. Talk in your own language via a translation app. 8 min from Marutamachi Station.",
     content: `
-    <p><strong>For English speakers / travelers visiting Kyoto:</strong> we offer single drop-in sessions with no membership. <a href="/drop-in">See our English drop-in page →</a></p>
+    <p><strong>For travelers visiting Kyoto:</strong> we offer single drop-in sessions with no membership. <a href="/drop-in">See our English drop-in page →</a></p>
     <p>Traveling to Kyoto and don't want to skip your workout? You don't have to.</p>
     <p>Salute Goshominami is a private personal training gym in Kyoto's Nakagyo-ku district, and we welcome travelers for drop-in sessions — no membership, no sign-up, no hassle.</p>
     <h2>What Is a Drop-in Session?</h2>
@@ -691,19 +691,19 @@ export const blogPosts: BlogPost[] = [
     <h2>What to Expect During Your Session</h2>
     <p>Here's what a typical drop-in session looks like:</p>
     <p><strong>Step 1: Brief consultation (5 min)</strong> — Your trainer will ask about your fitness goals, any injuries, and what you'd like to focus on.</p>
-    <p><strong>Step 2: Training (50 min)</strong> — A fully customized workout based on your goals. Whether you want strength training, fat burning, posture correction, or just a good sweat, your trainer will design the perfect session.</p>
+    <p><strong>Step 2: Training (50 min)</strong> — A fully customized workout based on your goals. Whether you want strength training, fat burning, posture work, or just a good sweat, your trainer will design the perfect session.</p>
     <p><strong>Step 3: Cool down & advice (5 min)</strong> — Stretching and quick nutrition tips from our certified nutritionist trainer.</p>
-    <h2>Do You Speak English?</h2>
-    <p>Our trainer speaks basic English — enough to guide you through exercises, explain form, and communicate during the session. For more detailed conversations, we use translation tools to make sure nothing gets lost.</p>
+    <h2>Do I Need to Speak Japanese?</h2>
+    <p>No. Our trainer speaks Japanese and uses a translation app during the session, so you can talk smoothly about exercises, form or anything else in English or any other language the app supports. You can also message us on Instagram or LINE in your own language — we translate and reply.</p>
     <h2>Why Train at Salute Goshominami?</h2>
-    <p>Most gyms in Kyoto require a membership or don't accept walk-ins. Salute Goshominami is one of the few personal training gyms in Kyoto that offers single-session drop-ins specifically for travelers.</p>
+    <p>Many gyms require a membership. At Salute Goshominami, travelers can book a single drop-in session — no membership, no commitment.</p>
     <p>Here's what makes us different:</p>
     <ul>
       <li><strong>Completely private</strong> — No other clients. Just you and your trainer.</li>
       <li><strong>Everything provided</strong> — Walk in empty-handed.</li>
       <li><strong>No pressure</strong> — One session, no membership pitch.</li>
       <li><strong>Great location</strong> — Near Kyoto Imperial Palace, easy access by subway.</li>
-      <li><strong>Certified trainer</strong> — Nutritionist-qualified with 140+ clients per month.</li>
+      <li><strong>Certified trainer</strong> — Nutritionist-qualified and experienced in personal training.</li>
     </ul>
     <h2>How to Book</h2>
     <p>Booking is simple. Visit our <a href="https://app.kyoto-salute.com/visitor" style="color:#0ABAB5;text-decoration:underline;">online booking page</a>, pick your preferred date and time from the available slots, and submit. We'll confirm your booking within 24 hours.</p>

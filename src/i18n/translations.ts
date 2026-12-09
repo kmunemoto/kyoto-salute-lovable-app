@@ -8,6 +8,10 @@ export const LANGS: { code: Lang; label: string }[] = [
   { code: "ko", label: "한국어" },
 ];
 
+// 言語ごとのホームの URL と、<html lang>・hreflang に使う言語コード
+export const LANG_PATH: Record<Lang, string> = { ja: "/", en: "/en", zh: "/zh", zhTW: "/zh-tw", ko: "/ko" };
+export const HTML_LANG: Record<Lang, string> = { ja: "ja", en: "en", zh: "zh-Hans", zhTW: "zh-Hant", ko: "ko" };
+
 // トレーナー1人分のプロフィール（トレーナー紹介に、members の順に並ぶ）
 export type TrainerProfile = { name: string; nameRoman: string; role: string; qual: string; career: string; message: string; greetingParagraphs: string[] };
 
@@ -15,7 +19,7 @@ type Dict = {
   meta: { title: string; description: string };
   nav: { features: string; pilates: string; trainer: string; voice: string; plan: string; faq: string; access: string; consultation: string; blog: string };
   header: { ctaBtn: string };
-  hero: { kicker: string; title1: string; titleAccent: string; sub: string; desc: string; seoNote?: string; cta1: string; cta2: string };
+  hero: { kicker: string; title1: string; titleAccent: string; sub: string; desc: string; seoNote?: string; langNote: string; cta1: string; cta2: string };
   concern: { kicker: string; title: string; items: string[]; footer: string };
   features: { kicker: string; title: string; items: { title: string; description: string }[]; note: string; cta: string; wearRentalTag?: string };
   goals: { kicker: string; title: string; sub: string; items: { title: string; description: string }[]; note: string };
@@ -38,7 +42,7 @@ export const translations: Record<Lang, Dict> = {
     meta: { title: "御所南のパーソナルジム Salute｜1対1のマシンピラティスも選べる｜丸太町駅徒歩8分", description: "御所南・中京区の完全個室パーソナルジム Salute御所南。丸太町駅徒歩8分。栄養士トレーナーのダイエット・ボディメイク指導に加え、1対1のマシンピラティスも選べます（追加料金なし）。1回¥4,750〜・入会金¥0。体験¥3,000（体験当日のご入会で¥0）。" },
     nav: { features: "特徴", pilates: "ピラティス", trainer: "トレーナー", voice: "お客様の声", plan: "料金プラン", faq: "よくあるご質問", access: "アクセス", consultation: "体験トレーニング", blog: "ブログ" },
     header: { ctaBtn: "体験トレーニング受付中" },
-    hero: { kicker: "京都市中京区・御所南で安いパーソナルジム Salute御所南｜体験トレーニング受付中", title1: "運動が続かなかったあなたへ。", titleAccent: "御所南の完全マンツーマンジム。", sub: "過去の自分を超える、史上最高のカラダで充実した人生を", desc: "栄養士資格を持つトレーナーが、あなたのペースに合わせて丁寧にサポート。¥4,750～の通いやすい価格で、入会金・レンタル費用もすべて無料です。", seoNote: "烏丸丸太町・御所南エリアで安いパーソナルジムをお探しの方へ。Salute御所南は丸太町駅から徒歩8分、1回¥4,750～・入会金¥0で通えるパーソナルジムです。ご入会後は、1対1のマシンピラティスも1回ごとに選べます。体験トレーニングを実施中（体験料¥3,000・体験当日のご入会で¥0）。", cta1: "まずは体験してみる", cta2: "Salute御所南の特徴を見る" },
+    hero: { kicker: "京都市中京区・御所南で安いパーソナルジム Salute御所南｜体験トレーニング受付中", title1: "運動が続かなかったあなたへ。", titleAccent: "御所南の完全マンツーマンジム。", sub: "過去の自分を超える、史上最高のカラダで充実した人生を", desc: "栄養士資格を持つトレーナーが、あなたのペースに合わせて丁寧にサポート。¥4,750～の通いやすい価格で、入会金・レンタル費用もすべて無料です。", seoNote: "烏丸丸太町・御所南エリアで安いパーソナルジムをお探しの方へ。Salute御所南は丸太町駅から徒歩8分、1回¥4,750～・入会金¥0で通えるパーソナルジムです。ご入会後は、1対1のマシンピラティスも1回ごとに選べます。体験トレーニングを実施中（体験料¥3,000・体験当日のご入会で¥0）。", langNote: "どの国の方も歓迎｜翻訳アプリで、ご自分の言葉のまま話せます", cta1: "まずは体験してみる", cta2: "Salute御所南の特徴を見る" },
     concern: { kicker: "Concern", title: "こんなお悩みありませんか？", items: ["ジムに通ったけど続かなかった", "何をすればいいかわからない", "食事制限がつらくて挫折した", "大手ジムは人目が気になる"], footer: "Salute御所南は、こうしたお悩みを解決するために生まれたパーソナルジムです。" },
     features: { kicker: "Features", title: "Salute御所南が選ばれる理由", items: [
       { title: "あなただけの空間で、集中できる", description: "他のお客様と顔を合わせることはありません。周りの目を気にせず、トレーナーと二人だけの空間でトレーニングに集中できます。" },
@@ -94,23 +98,24 @@ export const translations: Record<Lang, Dict> = {
       { question: "男性もマシンピラティスを受けられますか？", answer: "はい。男性の方も受けていただけます。ほかのお客様と顔を合わせない完全個室なので、周りを気にせず取り組めます。" },
       { question: "運動経験がないのですが、大丈夫でしょうか？", answer: "もちろん大丈夫です！来店されるほとんどの方が初めての方ばかりです。一人一人の運動経験や体力・目的にあったトレーニングをトレーナーが丁寧に指導いたします。" },
       { question: "持ち物はありますか？", answer: "ウェアや靴に加えてお水もご用意しておりますので、手ぶらでお気軽にお越しいただけます。" },
+      { question: "日本語が話せない海外の方も利用できますか？", answer: "はい。トレーナーは日本語で話し、翻訳アプリを使って、英語・中国語・韓国語など、アプリが対応している言葉でスムーズにやり取りします。LINEやInstagramのメッセージも、ご自分の言葉で送っていただければ、翻訳してお返事します。ホームページはEnglish・简体中文・繁體中文・한국어でもご覧いただけます。" },
       { question: "プランの有効期限はどうなっていますか？", answer: "プランの有効期間は、その月の1回目のトレーニング日から起算して1ヶ月間となります。" },
       { question: "最低契約期間はありますか？", answer: "契約期間に縛りはございません。最低1ヶ月から始められます。" },
       { question: "料金以外にかかる費用はありますか？", answer: "月額プランの料金以外に、必ずかかる費用はありません。入会金・事務手数料は¥0、ウェア・シューズ・タオル・お水もすべて無料レンタルです。" },
       { question: "最寄り駅はどこですか？", answer: "地下鉄「丸太町」駅から徒歩8分です。京阪「神宮丸太町」駅からも徒歩8分でお越しいただけます。" },
       { question: "予約のキャンセルや変更はできますか？", answer: "ご予約の変更・キャンセルは、前日23:59までにアプリからお手続きいただければ、回数を消化せずに承ります。当日（0:00以降）の変更・キャンセル、およびご予約当日にご来店がない場合につきましては、恐れ入りますが1回分の消化とさせていただきます。当日の日程変更の場合も、変更前のご予約が消化扱いとなります。同じ日の中で、ご予約より後ろのお時間への変更は、アプリから消化せずに承ります。ご予約枠はトレーナーがマンツーマンで担当し、場所とあわせてお一人分を確保しておりますため、当日のお申し出では他のお客様にお渡しすることができません。また、振替が翌週に集中すると、皆さまのご希望の枠が取りづらくなってしまいます。振替のご予約は、空き状況に応じて先着順で承ります。なお、当ジムの都合により変更をお願いする場合は、消化扱いにはいたしません。皆さまに公平にご予約枠をお渡しするため、ご理解とご協力をお願いいたします。" },
     ] },
-    access: { kicker: "Access", title: "アクセス", intro: "烏丸丸太町エリア、丸太町駅から徒歩8分。地下鉄「丸太町」駅の4番出口を出て東へ。丸太町通り沿いにあるプラザ御所南の2階です。京阪「神宮丸太町」駅からも徒歩8分でお越しいただけます。", addressLabel: "住所", addressLines: ["〒604-0981", "京都市中京区毘沙門町533-1 プラザ御所南 2階"], stationLabel: "最寄駅", stations: ["京都市バス「裁判所前」バス停 徒歩3分", "京都市営地下鉄「丸太町」駅 徒歩8分", "京阪「神宮丸太町」駅 徒歩8分", "京都市営地下鉄「京都市役所前」駅 徒歩10分"], hoursLabel: "営業時間", hoursText: "10:00〜23:00（完全予約制）", hoursSub: "不定休 / 営業時間外もご予約を承れる場合がございます", contactLabel: "お問い合わせ", contactText: "ご質問やご相談は公式LINEまたはInstagramのDMよりお受けしております。", note: "※自転車でお越しの際は、ビル1階の階段横スペースにお停めください。 ※駐車場は周辺コインパーキングをご利用ください。", sponsorsLabel: "協賛企業" },
+    access: { kicker: "Access", title: "アクセス", intro: "烏丸丸太町エリア、丸太町駅から徒歩8分。地下鉄「丸太町」駅の4番出口を出て東へ。丸太町通り沿いにあるプラザ御所南の2階です。京阪「神宮丸太町」駅からも徒歩8分でお越しいただけます。", addressLabel: "住所", addressLines: ["〒604-0981", "京都市中京区毘沙門町533-1 プラザ御所南 2階"], stationLabel: "最寄駅", stations: ["京都市バス「裁判所前」バス停 徒歩3分", "京都市営地下鉄「丸太町」駅 徒歩8分", "京阪「神宮丸太町」駅 徒歩8分", "京都市営地下鉄「京都市役所前」駅 徒歩10分"], hoursLabel: "営業時間", hoursText: "10:00〜23:00（完全予約制）", hoursSub: "不定休 / 営業時間外もご予約を承れる場合がございます", contactLabel: "お問い合わせ", contactText: "ご質問やご相談は公式LINEまたはInstagramのDMよりお受けしております。日本語以外のメッセージも、翻訳してお返事します。", note: "※自転車でお越しの際は、ビル1階の階段横スペースにお停めください。 ※駐車場は周辺コインパーキングをご利用ください。", sponsorsLabel: "協賛企業" },
     footer: { blog: "ブログ", app: "公式アプリ", line: "LINE", instagram: "Instagram", terms: "利用規約", privacy: "プライバシーポリシー", tokusho: "特定商取引法に基づく表記", copyright: "パーソナルジム Salute御所南", address: "京都市中京区毘沙門町533-1 プラザ御所南 2階" },
     mobileCta: "LINEで体験を予約 →",
     languageLabel: "言語",
   },
 
   en: {
-    meta: { title: "Personal Training Gym in Kyoto Goshominami | Salute", description: "Salute is a personal training gym in Goshominami, Kyoto. Trial sessions (¥3,000, waived if you join on the day) and drop-in personal training for travelers are available. No membership required for drop-in sessions. 8 min from Marutamachi Station." },
+    meta: { title: "Personal Training Gym in Kyoto Goshominami | Salute", description: "Salute is a personal training gym in Goshominami, Kyoto, 8 min from Marutamachi Station. Our trainers speak Japanese and talk with you through a translation app, so you can use your own language. Trial sessions ¥3,000 (waived if you join on the day); drop-in personal training for travelers, no membership required." },
     nav: { features: "Features", pilates: "Pilates", trainer: "Trainer", voice: "Reviews", plan: "Pricing", faq: "FAQ", access: "Access", consultation: "Trial Session", blog: "Blog" },
     header: { ctaBtn: "Book a Trial Session" },
-    hero: { kicker: "Personal Training Gym in Goshominami, Kyoto | Trial Session ¥3,000 — Waived If You Join That Day", title1: "Struggling to stay on track on your own?", titleAccent: "Your private 1-on-1 studio in Goshominami.", sub: "Build the strongest version of yourself, one session at a time", desc: "A certified nutritionist trainer guides you at your own pace. Approachable pricing from ¥4,750 per session, with no enrollment fee — sportswear, shoes, towels and water are all provided.", cta1: "Book a Trial Session", cta2: "See Our Features" },
+    hero: { kicker: "Personal Training Gym in Goshominami, Kyoto | Trial Session ¥3,000 — Waived If You Join That Day", title1: "Struggling to stay on track on your own?", titleAccent: "Your private 1-on-1 studio in Goshominami.", sub: "Build the strongest version of yourself, one session at a time", desc: "A certified nutritionist trainer guides you at your own pace. Approachable pricing from ¥4,750 per session, with no enrollment fee — sportswear, shoes, towels and water are all provided.", langNote: "Welcome, whatever your language — we talk through a translation app", cta1: "Book a Trial Session", cta2: "See Our Features" },
     concern: { kicker: "Concern", title: "Sound familiar?", items: ["Couldn't stick with a gym routine", "Not sure where to start", "Gave up on strict diets", "Felt self-conscious at big gyms"], footer: "Salute Goshominami was created to help you solve these challenges." },
     features: { kicker: "Features", title: "Why Choose Salute", items: [
       { title: "A private space, just for you", description: "No other clients around. Train one-on-one with your trainer in a fully private studio — ideal for beginners who'd rather not work out in front of others." },
@@ -129,7 +134,7 @@ export const translations: Record<Lang, Dict> = {
       { title: "Switch between training and Pilates", description: "Choose personal training on days you want a solid workout, and machine Pilates on days you want to rethink how you move. No need to go to a separate studio — you decide session by session." },
     ], imageAlt: "A woman doing machine Pilates on a reformer in a private room at Salute Goshominami, a personal gym in Kyoto", trialStart: "Trials start Wed, Nov 25 — booking now open", trialNote: "Machine Pilates trial sessions (60 minutes) are also available, and men are welcome too. The trial fee is ¥3,000, waived if you join on the day. Please check the booking page for open dates and times.", trialBtn: "Book a Machine Pilates Trial" },
     numbers: { kicker: "Numbers", title: "Salute in Numbers", items: [
-      { value: "¥0", label: "Enrollment Fee" }, { value: "¥4,750~", label: "Per Session" }, { value: "5.0", label: "Google Rating" }, { value: "140+", label: "Monthly Clients" },
+      { value: "¥0", label: "Enrollment Fee" }, { value: "¥4,750~", label: "Per Session" }, { value: "5.0", label: "Google Rating" }, { value: "1-on-1", label: "Fully Private Sessions" },
     ] },
     trainer: { kicker: "Trainer", title: "Our Trainers", qualLabel: "Qualifications", careerLabel: "Career", messageLabel: "Message", greetingLabel: "A Word from Your Trainer", members: [
       { name: "Kanta Munemoto", nameRoman: "Munemoto Kanta", role: "Head Trainer, Salute Goshominami", qual: "Certified Nutritionist", career: "Former manager at a personal gym in Shijo-Karasuma, Kyoto, training 140+ clients per month. Joined Salute Goshominami as head trainer in November 2024. He has also competed in a physique competition, experiencing the full body-making process firsthand — from cutting to conditioning — and brings that experience to personalized guidance for every client, including those new to exercise.", message: "\"Even if you've never exercised before or this is your first time at a gym, don't worry. I'll fully support you toward your goal!\"", greetingParagraphs: [
@@ -152,7 +157,7 @@ export const translations: Record<Lang, Dict> = {
       { name: "4 Sessions / Month", price: "¥22,000", perSession: "¥5,500 / session", description: "For staying healthy and active", features: ["50-minute session + 10-minute stretch", "Up to 4 sessions / month", "Machine Pilates (50 min) also available", "Just come as you are"] },
       { name: "6 Sessions / Month", price: "¥30,000", perSession: "¥5,000 / session", description: "For training once a week or more", features: ["50-minute session + 10-minute stretch", "Up to 6 sessions / month", "Machine Pilates (50 min) also available", "Just come as you are"] },
       { name: "8 Sessions / Month", price: "¥38,000", perSession: "¥4,750 / session", description: "For weight loss and body shaping", features: ["50-minute session + 10-minute stretch", "Up to 8 sessions / month", "Machine Pilates (50 min) also available", "Just come as you are"] },
-    ], dropIn: { name: "Drop-in Personal Training (for travelers)", price: "¥8,000", perSession: "per session", description: "No membership required. All equipment provided. For travelers visiting Kyoto.", features: ["50-minute 1-on-1 session", "No membership required", "Training wear and shoes provided", "English-friendly support"] }, cta: "Book a Trial Session" },
+    ], dropIn: { name: "Drop-in Personal Training (for travelers)", price: "¥8,000", perSession: "per session", description: "No membership required. All equipment provided. For travelers visiting Kyoto.", features: ["50-minute 1-on-1 session", "No membership required", "Training wear and shoes provided", "Talk in your own language via a translation app"] }, cta: "Book a Trial Session" },
     flow: { kicker: "Flow", title: "How It Works", steps: [
       { title: "Book Online", description: " Choose your preferred date and time — it takes about 30 seconds.", imageAlt: "Someone booking a trial session on a smartphone" },
       { title: "Consultation + Training", description: "After a short consultation, enjoy a 50-minute personal training session. Just come as you are.", imageAlt: "A trainer going over a tablet with a client during a counseling session" },
@@ -166,23 +171,23 @@ export const translations: Record<Lang, Dict> = {
       { question: "I have no exercise experience. Is that OK?", answer: "Absolutely. Most of our clients had never trained before. Your trainer will guide you carefully based on your fitness level and goals." },
       { question: "What should I bring?", answer: "Nothing. Sportswear, shoes, towels and water are all provided free of charge." },
       { question: "Do you offer drop-in personal training for travelers?", answer: "Yes — our drop-in plan is ¥8,000 per session. No membership required, all training wear and equipment provided. You can book directly via our website or Instagram DM." },
-      { question: "Is English-friendly support available?", answer: "Yes. Your trainer can guide you through the workout in basic English, and we use translation tools for more detailed conversations." },
+      { question: "Do I need to speak Japanese?", answer: "No. Our trainers speak Japanese and use a translation app, so you can talk with us smoothly in English or any other language the app supports. You can also message us on LINE or Instagram in your own language — we translate your message and reply." },
       { question: "Is there a minimum contract?", answer: "No. There's no minimum term — you can start with a single month." },
       { question: "Any extra costs?", answer: "There are no compulsory costs beyond your plan. The enrollment fee is ¥0, and sportswear, shoes, towels and water are all free." },
       { question: "Nearest station?", answer: "8 min on foot from Marutamachi Station (Karasuma Line). Also 8 min from Keihan Jingu-Marutamachi Station." },
       { question: "Can I change or cancel a reservation?", answer: "Changes and cancellations made in the app by 23:59 the day before will not use up a session. Changes or cancellations on the day of your reservation (from 0:00), and no-shows, count as one used session. If you reschedule on the day, the original reservation also counts as used. Changing to a later time on the same day can be done in the app without it counting as used. Each slot is held for you alone, with your trainer working with you 1-on-1 and the space reserved for you, so a slot released on the day cannot be given to another client. Also, when rescheduled sessions pile up in the following week, it becomes hard for everyone to get the times they want. Rescheduled bookings are accepted first-come, first-served, depending on availability. If we ask you to change a reservation for our own reasons, it will not count as used. Thank you for your understanding and cooperation in helping us offer reservation slots fairly to everyone." },
     ] },
-    access: { kicker: "Access", title: "Access", intro: "8 minutes on foot from Marutamachi Station. Take Exit 4 and walk east along Marutamachi-dori. We're on the 2nd floor of Plaza Goshominami. Also 8 minutes from Keihan Jingu-Marutamachi Station.", addressLabel: "Address", addressLines: ["604-0981", "Plaza Goshominami 2F, 533-1 Bishamoncho, Nakagyo-ku, Kyoto"], stationLabel: "Nearest Stations", stations: ["Kyoto City Bus 'Saibansho-mae' — 3 min walk", "Karasuma Subway Line 'Marutamachi' — 8 min walk", "Keihan 'Jingu-Marutamachi' — 8 min walk", "Karasuma Subway Line 'Kyoto Shiyakusho-mae' — 10 min walk"], hoursLabel: "Hours", hoursText: "10:00 – 23:00 (by reservation only)", hoursSub: "Irregular holidays / sessions outside regular hours may also be available on request", contactLabel: "Contact", contactText: "Questions and inquiries are handled via our official LINE or Instagram DM.", note: "* Bicycle parking is available beside the stairs on the 1st floor of the building. * For cars, please use nearby coin parking.", sponsorsLabel: "Sponsors" },
+    access: { kicker: "Access", title: "Access", intro: "8 minutes on foot from Marutamachi Station. Take Exit 4 and walk east along Marutamachi-dori. We're on the 2nd floor of Plaza Goshominami. Also 8 minutes from Keihan Jingu-Marutamachi Station.", addressLabel: "Address", addressLines: ["604-0981", "Plaza Goshominami 2F, 533-1 Bishamoncho, Nakagyo-ku, Kyoto"], stationLabel: "Nearest Stations", stations: ["Kyoto City Bus 'Saibansho-mae' — 3 min walk", "Karasuma Subway Line 'Marutamachi' — 8 min walk", "Keihan 'Jingu-Marutamachi' — 8 min walk", "Karasuma Subway Line 'Kyoto Shiyakusho-mae' — 10 min walk"], hoursLabel: "Hours", hoursText: "10:00 – 23:00 (by reservation only)", hoursSub: "Irregular holidays / sessions outside regular hours may also be available on request", contactLabel: "Contact", contactText: "Questions and inquiries are handled via our official LINE or Instagram DM. Feel free to write in your own language — we translate and reply.", note: "* Bicycle parking is available beside the stairs on the 1st floor of the building. * For cars, please use nearby coin parking.", sponsorsLabel: "Sponsors" },
     footer: { blog: "Blog", app: "Official App", line: "LINE", instagram: "Instagram", terms: "Terms", privacy: "Privacy Policy", tokusho: "Specified Commercial Transactions Act", copyright: "Personal Training Gym Salute Goshominami", address: "Plaza Goshominami 2F, 533-1 Bishamoncho, Nakagyo-ku, Kyoto" },
     mobileCta: "Book a Trial Session →",
     languageLabel: "Language",
   },
 
   zh: {
-    meta: { title: "京都御所南私人教练健身房 | Salute", description: "Salute 是位于京都御所南的私人教练健身房。提供体验课程（3,000日元，当天入会则免费），也支持面向游客的单次训练，无需会员注册。距离丸太町站步行8分钟。" },
+    meta: { title: "京都御所南私人教练健身房 | Salute", description: "Salute 是位于京都御所南的私人教练健身房。教练说日语，并通过翻译软件用您的母语与您交流。提供体验课程（3,000日元，当天入会则免费），也支持面向游客的单次训练，无需会员注册。距离丸太町站步行8分钟。" },
     nav: { features: "特点", pilates: "普拉提", trainer: "教练", voice: "客户评价", plan: "价格方案", faq: "常见问题", access: "交通指南", consultation: "体验课程", blog: "博客" },
     header: { ctaBtn: "预约体验课程" },
-    hero: { kicker: "京都御所南的私人教练健身房 Salute｜体验课程3,000日元（当天入会免费）", title1: "一个人运动总是难以坚持？", titleAccent: "御所南的一对一私人教练健身房。", sub: "超越过去的自己，遇见更好的体态与状态", desc: "拥有营养师资格的教练，按照您的节奏耐心指导。每次4,750日元起，无入会费，运动服・鞋・毛巾・水均免费提供，轻松开始、轻松坚持。", cta1: "预约体验课程", cta2: "查看健身房特色" },
+    hero: { kicker: "京都御所南的私人教练健身房 Salute｜体验课程3,000日元（当天入会免费）", title1: "一个人运动总是难以坚持？", titleAccent: "御所南的一对一私人教练健身房。", sub: "超越过去的自己，遇见更好的体态与状态", desc: "拥有营养师资格的教练，按照您的节奏耐心指导。每次4,750日元起，无入会费，运动服・鞋・毛巾・水均免费提供，轻松开始、轻松坚持。", langNote: "欢迎来自世界各地的您｜借助翻译软件，用母语沟通", cta1: "预约体验课程", cta2: "查看健身房特色" },
     concern: { kicker: "Concern", title: "您是否有这些困扰？", items: ["办了健身房却很难坚持", "不知道从哪里开始", "极端节食让人难以坚持", "在大型健身房在意别人的目光"], footer: "Salute御所南正是为了解决这些困扰而设的私人教练健身房。" },
     features: { kicker: "Features", title: "选择Salute的理由", items: [
       { title: "完全私密的训练空间", description: "不会与其他会员碰面。在完全私密的空间里，与教练进行一对一训练，初学者也能安心练习。" },
@@ -201,7 +206,7 @@ export const translations: Record<Lang, Dict> = {
       { title: "训练与普拉提按需切换", description: "想好好锻炼的日子选私人训练，想重新审视自己如何使用身体的日子选器械普拉提。无需另去其他工作室，每次课程都可以选择。" },
     ], imageAlt: "在京都御所南的私人教练健身房 Salute 的私人房间里，使用核心床进行器械普拉提的女性", trialStart: "体验课程11月25日（周三）开始，现已开放预约", trialNote: "也可以预约器械普拉提体验课程（60分钟），男性也可以参加。体验费用3,000日元，当天入会则免费。可预约的日期和时间请在预约页面查看。", trialBtn: "预约器械普拉提体验" },
     numbers: { kicker: "Numbers", title: "数字了解Salute", items: [
-      { value: "¥0", label: "入会费" }, { value: "¥4,750~", label: "每次费用" }, { value: "5.0", label: "Google评价" }, { value: "140组+", label: "月指导数" },
+      { value: "¥0", label: "入会费" }, { value: "¥4,750~", label: "每次费用" }, { value: "5.0", label: "Google评价" }, { value: "1对1", label: "完全私人空间训练" },
     ] },
     trainer: { kicker: "Trainer", title: "教练介绍", qualLabel: "资格", careerLabel: "经历", messageLabel: "留言", greetingLabel: "教练寄语", members: [
       { name: "宗本 寛太", nameRoman: "Munemoto Kanta", role: "Salute御所南 主教练", qual: "营养师", career: "曾在四条乌丸的私人教练健身房担任店长，月指导140组以上客户。2024年11月起担任Salute御所南主教练。此外，他还拥有健体比赛的参赛经验，亲身经历了从减脂到塑形的完整过程，并将这份经验运用于针对每位客户（包括运动初学者）的个性化指导。", message: "「不擅长运动的朋友、第一次来健身房的朋友，都可以放心。我会全力支持您达成目标！」", greetingParagraphs: [
@@ -224,7 +229,7 @@ export const translations: Record<Lang, Dict> = {
       { name: "月4次方案", price: "¥22,000", perSession: "每次 ¥5,500", description: "适合维持健康与日常运动", features: ["每次50分钟＋拉伸10分钟", "每月最多4次", "也可选择器械普拉提（50分钟）", "空手前来即可"] },
       { name: "月6次方案", price: "¥30,000", perSession: "每次 ¥5,000", description: "适合每周训练1次以上", features: ["每次50分钟＋拉伸10分钟", "每月最多6次", "也可选择器械普拉提（50分钟）", "空手前来即可"] },
       { name: "月8次方案", price: "¥38,000", perSession: "每次 ¥4,750", description: "适合减脂与塑形", features: ["每次50分钟＋拉伸10分钟", "每月最多8次", "也可选择器械普拉提（50分钟）", "空手前来即可"] },
-    ], dropIn: { name: "单次训练（适合来京都旅行的游客）", price: "¥8,000", perSession: "1次", description: "无需会员注册，全套装备免费提供，适合来京都旅行的游客。", features: ["50分钟一对一训练", "无需会员注册", "运动服・鞋免费提供", "可支持简单英语沟通"] }, cta: "预约体验课程" },
+    ], dropIn: { name: "单次训练（适合来京都旅行的游客）", price: "¥8,000", perSession: "1次", description: "无需会员注册，全套装备免费提供，适合来京都旅行的游客。", features: ["50分钟一对一训练", "无需会员注册", "运动服・鞋免费提供", "借助翻译软件，用母语沟通"] }, cta: "预约体验课程" },
     flow: { kicker: "Flow", title: "体验课程流程", steps: [
       { title: "在线预约", description: "请从预约表单选择希望的日期与时间，约30秒即可完成。", imageAlt: "正在用手机预约体验课程" },
       { title: "咨询 + 训练", description: "进行简短咨询后，体验50分钟的私人教练训练。空手前来即可。", imageAlt: "教练一边展示平板电脑一边进行咨询" },
@@ -238,23 +243,23 @@ export const translations: Record<Lang, Dict> = {
       { question: "没有运动经验也可以吗？", answer: "完全没问题。我们的大部分客户都是初学者，教练会根据您的体力与目标耐心指导。" },
       { question: "需要带什么吗？", answer: "无需准备任何物品。运动服・鞋・毛巾・饮用水全部免费提供。" },
       { question: "游客可以单次体验吗？", answer: "可以。单次训练每次8,000日元，无需会员注册，运动服与器材全部免费提供。可通过网站或Instagram DM预约。" },
-      { question: "可以用英语或中文沟通吗？", answer: "教练可以使用简单的英语进行训练沟通，复杂内容会借助翻译工具，方便外国游客使用。" },
+      { question: "不会日语也可以吗？可以用中文沟通吗？", answer: "可以。教练说日语，并通过翻译软件与您交流，您可以用中文、英语等翻译软件支持的语言顺畅沟通。通过LINE或Instagram用母语发消息也可以，我们会翻译后回复。" },
       { question: "有最低合约期限吗？", answer: "没有合约期限限制，最少1个月即可开始。" },
       { question: "除了套餐费用还有其他费用吗？", answer: "套餐费用之外没有必须支付的费用。入会费・手续费0日元，运动服・鞋・毛巾・饮用水全部免费。" },
       { question: "最近的车站是哪里？", answer: "地铁「丸太町」站步行8分钟。京阪「神宫丸太町」站步行也是8分钟。" },
       { question: "可以更改或取消预约吗？", answer: "在预约日前一天23:59之前通过APP办理变更或取消，不消耗课程次数。很抱歉，预约当天（0:00以后）的变更或取消，以及预约当天未到店的情况，将视为消耗1次课程。当天更改日程时，更改前的预约同样视为已消耗。同一天内改到比原预约更晚的时间，可通过APP办理，不计消耗。每个预约时段由教练一对一负责，并为您单独保留场地，因此若当天才提出变更或取消，该时段已无法再安排给其他客人。此外，如果改期集中在下一周，大家都会难以预约到希望的时段。改期预约将根据空位情况，按先到先得的顺序受理。因本店原因请您变更预约时，不视为消耗。为了公平地为每位客人提供预约时段，敬请理解与配合。" },
     ] },
-    access: { kicker: "Access", title: "交通指南", intro: "从地铁丸太町站步行8分钟。4号出口出来后沿丸太町通向东直走，位于Plaza御所南2楼。京阪神宫丸太町站步行同样8分钟。", addressLabel: "地址", addressLines: ["〒604-0981", "京都市中京区毘沙門町533-1 Plaza御所南 2楼"], stationLabel: "最近车站", stations: ["京都市巴士「裁判所前」步行3分钟", "京都市营地铁「丸太町」站 步行8分钟", "京阪「神宫丸太町」站 步行8分钟", "京都市营地铁「京都市役所前」站 步行10分钟"], hoursLabel: "营业时间", hoursText: "10:00〜23:00（完全预约制）", hoursSub: "不定休 / 营业时间外也可能接受预约", contactLabel: "联系方式", contactText: "请通过官方LINE或Instagram DM咨询。", note: "※骑自行车的客人请停在大楼1楼楼梯旁。 ※停车请使用周边收费停车场。", sponsorsLabel: "赞助企业" },
+    access: { kicker: "Access", title: "交通指南", intro: "从地铁丸太町站步行8分钟。4号出口出来后沿丸太町通向东直走，位于Plaza御所南2楼。京阪神宫丸太町站步行同样8分钟。", addressLabel: "地址", addressLines: ["〒604-0981", "京都市中京区毘沙門町533-1 Plaza御所南 2楼"], stationLabel: "最近车站", stations: ["京都市巴士「裁判所前」步行3分钟", "京都市营地铁「丸太町」站 步行8分钟", "京阪「神宫丸太町」站 步行8分钟", "京都市营地铁「京都市役所前」站 步行10分钟"], hoursLabel: "营业时间", hoursText: "10:00〜23:00（完全预约制）", hoursSub: "不定休 / 营业时间外也可能接受预约", contactLabel: "联系方式", contactText: "请通过官方LINE或Instagram DM咨询。可以用母语发消息，我们会翻译后回复。", note: "※骑自行车的客人请停在大楼1楼楼梯旁。 ※停车请使用周边收费停车场。", sponsorsLabel: "赞助企业" },
     footer: { blog: "博客", app: "官方APP", line: "LINE", instagram: "Instagram", terms: "使用条款", privacy: "隐私政策", tokusho: "特定商交易法表示", copyright: "私人教练健身房 Salute御所南", address: "京都市中京区毘沙門町533-1 Plaza御所南 2楼" },
     mobileCta: "预约体验课程 →",
     languageLabel: "语言",
   },
 
   zhTW: {
-    meta: { title: "京都御所南私人教練健身房 | Salute", description: "Salute 是位於京都御所南的私人教練健身房。提供體驗課程（3,000日圓，當天入會則免費），也支援針對遊客的單次訓練，無需加入會員。距離丸太町站步行8分鐘。" },
+    meta: { title: "京都御所南私人教練健身房 | Salute", description: "Salute 是位於京都御所南的私人教練健身房。教練說日文，並透過翻譯App用您的母語與您交流。提供體驗課程（3,000日圓，當天入會則免費），也支援針對遊客的單次訓練，無需加入會員。距離丸太町站步行8分鐘。" },
     nav: { features: "特色", pilates: "皮拉提斯", trainer: "教練", voice: "顧客評價", plan: "價格方案", faq: "常見問題", access: "交通指南", consultation: "體驗課程", blog: "部落格" },
     header: { ctaBtn: "預約體驗課程" },
-    hero: { kicker: "京都御所南的私人教練健身房 Salute｜體驗課程3,000日圓（當天入會免費）", title1: "一個人運動總是難以堅持？", titleAccent: "御所南的一對一私人教練健身房。", sub: "超越過去的自己，遇見更好的體態與狀態", desc: "擁有營養師資格的教練，依照您的步調耐心指導。每次4,750日圓起，無入會費，運動服・鞋・毛巾・水皆免費提供，輕鬆開始、輕鬆堅持。", cta1: "預約體驗課程", cta2: "查看健身房特色" },
+    hero: { kicker: "京都御所南的私人教練健身房 Salute｜體驗課程3,000日圓（當天入會免費）", title1: "一個人運動總是難以堅持？", titleAccent: "御所南的一對一私人教練健身房。", sub: "超越過去的自己，遇見更好的體態與狀態", desc: "擁有營養師資格的教練，依照您的步調耐心指導。每次4,750日圓起，無入會費，運動服・鞋・毛巾・水皆免費提供，輕鬆開始、輕鬆堅持。", langNote: "歡迎來自世界各地的您｜透過翻譯App，用母語溝通", cta1: "預約體驗課程", cta2: "查看健身房特色" },
     concern: { kicker: "Concern", title: "您是否有這些困擾？", items: ["辦了健身房卻很難堅持", "不知道該從哪裡開始", "極端節食讓人難以堅持", "在大型健身房在意他人的目光"], footer: "Salute御所南正是為了解決這些困擾而設立的私人教練健身房。" },
     features: { kicker: "Features", title: "選擇Salute的理由", items: [
       { title: "完全私密的訓練空間", description: "不會與其他會員碰面。在完全私密的空間裡，與教練進行一對一訓練，初學者也能安心練習。" },
@@ -273,7 +278,7 @@ export const translations: Record<Lang, Dict> = {
       { title: "依目的選擇訓練或皮拉提斯", description: "想好好鍛鍊的日子就選私人訓練，想重新檢視身體使用方式的日子就選器械皮拉提斯。不需另外到其他工作室上課，每次課程都能選擇。" },
     ], imageAlt: "在京都御所南的私人教練健身房 Salute 的私人房間裡，使用核心床進行器械皮拉提斯的女性", trialStart: "體驗課程11月25日（週三）開始，現已開放預約", trialNote: "也可以預約器械皮拉提斯體驗課程（60分鐘），男性也可以參加。體驗費用3,000日圓，當天入會則免費。可預約的日期與時間請至預約頁面確認。", trialBtn: "預約器械皮拉提斯體驗" },
     numbers: { kicker: "Numbers", title: "從數字了解Salute", items: [
-      { value: "¥0", label: "入會費" }, { value: "¥4,750~", label: "每次費用" }, { value: "5.0", label: "Google評價" }, { value: "140組+", label: "每月指導數" },
+      { value: "¥0", label: "入會費" }, { value: "¥4,750~", label: "每次費用" }, { value: "5.0", label: "Google評價" }, { value: "1對1", label: "完全私人空間訓練" },
     ] },
     trainer: { kicker: "Trainer", title: "教練介紹", qualLabel: "資格", careerLabel: "經歷", messageLabel: "留言", greetingLabel: "教練寄語", members: [
       { name: "宗本 寛太", nameRoman: "Munemoto Kanta", role: "Salute御所南 主教練", qual: "營養師", career: "曾在四條烏丸的私人教練健身房擔任店長，每月指導140組以上顧客。2024年11月起擔任Salute御所南主教練。此外，他也擁有健體比賽的參賽經驗，親身經歷了從減脂到體態雕塑的完整過程，並將這份經驗運用於針對每位顧客（包含運動初學者）的客製化指導。", message: "「不擅長運動的朋友、第一次來健身房的朋友，都可以放心。我會全力支持您達成目標！」", greetingParagraphs: [
@@ -296,7 +301,7 @@ export const translations: Record<Lang, Dict> = {
       { name: "月4次方案", price: "¥22,000", perSession: "每次 ¥5,500", description: "適合維持健康與日常運動", features: ["每次50分鐘＋伸展10分鐘", "每月最多4次", "也可選擇器械皮拉提斯（50分鐘）", "空手前來即可"] },
       { name: "月6次方案", price: "¥30,000", perSession: "每次 ¥5,000", description: "適合每週訓練1次以上", features: ["每次50分鐘＋伸展10分鐘", "每月最多6次", "也可選擇器械皮拉提斯（50分鐘）", "空手前來即可"] },
       { name: "月8次方案", price: "¥38,000", perSession: "每次 ¥4,750", description: "適合減脂與體態雕塑", features: ["每次50分鐘＋伸展10分鐘", "每月最多8次", "也可選擇器械皮拉提斯（50分鐘）", "空手前來即可"] },
-    ], dropIn: { name: "單次訓練（適合來京都旅行的遊客）", price: "¥8,000", perSession: "1次", description: "無需加入會員，全套裝備免費提供，適合來京都旅行的遊客。", features: ["50分鐘一對一訓練", "無需加入會員", "運動服・鞋免費提供", "可提供簡單英語溝通"] }, cta: "預約體驗課程" },
+    ], dropIn: { name: "單次訓練（適合來京都旅行的遊客）", price: "¥8,000", perSession: "1次", description: "無需加入會員，全套裝備免費提供，適合來京都旅行的遊客。", features: ["50分鐘一對一訓練", "無需加入會員", "運動服・鞋免費提供", "透過翻譯App，用母語溝通"] }, cta: "預約體驗課程" },
     flow: { kicker: "Flow", title: "體驗課程流程", steps: [
       { title: "線上預約", description: "請從預約表單選擇希望的日期與時間，約30秒即可完成。", imageAlt: "正在用手機預約體驗課程" },
       { title: "諮詢 + 訓練", description: "進行簡短諮詢後，體驗50分鐘的私人教練訓練。空手前來即可。", imageAlt: "教練一邊展示平板電腦一邊進行諮詢" },
@@ -310,23 +315,23 @@ export const translations: Record<Lang, Dict> = {
       { question: "沒有運動經驗也可以嗎？", answer: "完全沒問題。我們大部分的顧客都是初學者，教練會依照您的體力與目標耐心指導。" },
       { question: "需要帶什麼東西嗎？", answer: "無需準備任何物品。運動服・鞋・毛巾・飲用水全部免費提供。" },
       { question: "遊客可以單次體驗嗎？", answer: "可以。單次訓練每次8,000日圓，無需加入會員，運動服與器材全部免費提供。可透過網站或Instagram私訊預約。" },
-      { question: "可以用英語或中文溝通嗎？", answer: "教練可以使用簡單的英語進行訓練溝通，較複雜的內容會藉助翻譯工具，方便外國遊客使用。" },
+      { question: "不會日文也可以嗎？可以用中文溝通嗎？", answer: "可以。教練說日文，並透過翻譯App與您交流，您可以用中文、英文等翻譯App支援的語言順暢溝通。透過LINE或Instagram用母語傳訊息也可以，我們會翻譯後回覆。" },
       { question: "有最低合約期限嗎？", answer: "沒有合約期限限制，最少1個月即可開始。" },
       { question: "除了方案費用之外還有其他費用嗎？", answer: "方案費用之外沒有必須支付的費用。入會費・手續費0日圓，運動服・鞋・毛巾・飲用水全部免費。" },
       { question: "最近的車站是哪裡？", answer: "地鐵「丸太町」站步行8分鐘。京阪「神宮丸太町」站步行也是8分鐘。" },
       { question: "可以更改或取消預約嗎？", answer: "於預約日前一天23:59前透過APP辦理變更或取消，不消耗課程次數。很抱歉，預約當天（0:00以後）的變更或取消，以及預約當天未到店的情況，將視為消耗1次課程。當天更改日程時，更改前的預約同樣視為已消耗。同一天內改到比原預約更晚的時間，可透過APP辦理，不計消耗。每個預約時段由教練一對一負責，並為您單獨保留場地，因此若當天才提出變更或取消，該時段已無法再安排給其他顧客。此外，若改期集中在下一週，大家都會難以預約到希望的時段。改期預約將依空位情況，按先到先得的順序受理。因本店原因請您變更預約時，不視為消耗。為了公平地為每位客人提供預約時段，敬請理解與配合。" },
     ] },
-    access: { kicker: "Access", title: "交通指南", intro: "從地鐵丸太町站步行8分鐘。從4號出口出來後沿丸太町通往東直走，位於Plaza御所南2樓。京阪神宮丸太町站步行同樣8分鐘。", addressLabel: "地址", addressLines: ["〒604-0981", "京都市中京區毘沙門町533-1 Plaza御所南 2樓"], stationLabel: "最近車站", stations: ["京都市公車「裁判所前」步行3分鐘", "京都市營地鐵「丸太町」站 步行8分鐘", "京阪「神宮丸太町」站 步行8分鐘", "京都市營地鐵「京都市役所前」站 步行10分鐘"], hoursLabel: "營業時間", hoursText: "10:00〜23:00（完全預約制）", hoursSub: "不定期公休 / 營業時間外也可能接受預約", contactLabel: "聯絡方式", contactText: "請透過官方LINE或Instagram私訊洽詢。", note: "※騎腳踏車的顧客請停在大樓1樓樓梯旁。 ※停車請使用周邊收費停車場。", sponsorsLabel: "贊助企業" },
+    access: { kicker: "Access", title: "交通指南", intro: "從地鐵丸太町站步行8分鐘。從4號出口出來後沿丸太町通往東直走，位於Plaza御所南2樓。京阪神宮丸太町站步行同樣8分鐘。", addressLabel: "地址", addressLines: ["〒604-0981", "京都市中京區毘沙門町533-1 Plaza御所南 2樓"], stationLabel: "最近車站", stations: ["京都市公車「裁判所前」步行3分鐘", "京都市營地鐵「丸太町」站 步行8分鐘", "京阪「神宮丸太町」站 步行8分鐘", "京都市營地鐵「京都市役所前」站 步行10分鐘"], hoursLabel: "營業時間", hoursText: "10:00〜23:00（完全預約制）", hoursSub: "不定期公休 / 營業時間外也可能接受預約", contactLabel: "聯絡方式", contactText: "請透過官方LINE或Instagram私訊洽詢。可以用母語傳訊息，我們會翻譯後回覆。", note: "※騎腳踏車的顧客請停在大樓1樓樓梯旁。 ※停車請使用周邊收費停車場。", sponsorsLabel: "贊助企業" },
     footer: { blog: "部落格", app: "官方APP", line: "LINE", instagram: "Instagram", terms: "使用條款", privacy: "隱私權政策", tokusho: "特定商業交易法標示", copyright: "私人教練健身房 Salute御所南", address: "京都市中京區毘沙門町533-1 Plaza御所南 2樓" },
     mobileCta: "預約體驗課程 →",
     languageLabel: "語言",
   },
 
   ko: {
-    meta: { title: "교토 고쇼미나미 퍼스널 트레이닝 짐 | Salute", description: "Salute는 교토 고쇼미나미에 위치한 퍼스널 트레이닝 짐입니다. 체험 세션(¥3,000, 당일 등록 시 무료)과 여행객을 위한 1회 이용 트레이닝을 제공합니다. 1회 이용 시 회원가입은 필요하지 않습니다. 마루타마치역에서 도보 8분." },
+    meta: { title: "교토 고쇼미나미 퍼스널 트레이닝 짐 | Salute", description: "Salute는 교토 고쇼미나미에 위치한 퍼스널 트레이닝 짐입니다. 트레이너는 일본어로 말하며, 번역 앱으로 모국어 그대로 소통하실 수 있습니다. 체험 세션(¥3,000, 당일 등록 시 무료)과 여행객을 위한 1회 이용 트레이닝을 제공합니다. 1회 이용 시 회원가입은 필요하지 않습니다. 마루타마치역에서 도보 8분." },
     nav: { features: "특징", pilates: "필라테스", trainer: "트레이너", voice: "고객 후기", plan: "요금제", faq: "자주 묻는 질문", access: "오시는 길", consultation: "체험 세션", blog: "블로그" },
     header: { ctaBtn: "체험 예약" },
-    hero: { kicker: "교토 고쇼미나미의 퍼스널 트레이닝 짐 Salute｜체험 세션 ¥3,000 (당일 등록 시 무료)", title1: "혼자서는 운동을 꾸준히 이어가기 어려우셨나요?", titleAccent: "고쇼미나미의 1:1 퍼스널 트레이닝 짐.", sub: "과거의 나를 넘어, 인생 최고의 컨디션으로", desc: "영양사 자격을 가진 트레이너가 회원님의 페이스에 맞춰 꼼꼼하게 서포트합니다. 1회 ¥4,750부터, 입회비 없이 시작할 수 있고 운동복・신발・수건・물도 모두 무료로 제공합니다.", cta1: "체험 예약", cta2: "특징 자세히 보기" },
+    hero: { kicker: "교토 고쇼미나미의 퍼스널 트레이닝 짐 Salute｜체험 세션 ¥3,000 (당일 등록 시 무료)", title1: "혼자서는 운동을 꾸준히 이어가기 어려우셨나요?", titleAccent: "고쇼미나미의 1:1 퍼스널 트레이닝 짐.", sub: "과거의 나를 넘어, 인생 최고의 컨디션으로", desc: "영양사 자격을 가진 트레이너가 회원님의 페이스에 맞춰 꼼꼼하게 서포트합니다. 1회 ¥4,750부터, 입회비 없이 시작할 수 있고 운동복・신발・수건・물도 모두 무료로 제공합니다.", langNote: "어느 나라에서 오셔도 환영합니다 | 번역 앱으로 모국어 그대로 소통하세요", cta1: "체험 예약", cta2: "특징 자세히 보기" },
     concern: { kicker: "Concern", title: "이런 고민, 있으신가요?", items: ["헬스장은 다녔지만 꾸준히 다니지 못했다", "무엇부터 시작해야 할지 모르겠다", "심한 식단 조절은 너무 힘들어서 포기했다", "대형 헬스장은 남의 시선이 신경 쓰인다"], footer: "Salute 고쇼미나미는 이러한 고민을 해결하기 위해 만들어진 퍼스널 트레이닝 짐입니다." },
     features: { kicker: "Features", title: "Salute가 선택받는 이유", items: [
       { title: "오롯이 나만을 위한 공간에서 집중", description: "다른 회원과 마주치지 않는 완전 프라이빗 공간에서 트레이너와 1:1로 트레이닝합니다. 초보자도 부담 없이 시작할 수 있습니다." },
@@ -345,7 +350,7 @@ export const translations: Record<Lang, Dict> = {
       { title: "트레이닝과 필라테스, 목적에 맞게", description: "제대로 단련하고 싶은 날은 트레이닝, 몸 쓰는 법을 다시 살펴보고 싶은 날은 머신 필라테스. 다른 스튜디오에 다닐 필요 없이, 세션마다 선택하실 수 있습니다." },
     ], imageAlt: "교토 고쇼미나미의 퍼스널 트레이닝 짐 Salute의 개인실에서 리포머로 머신 필라테스를 하는 여성", trialStart: "체험은 11월 25일(수) 시작, 지금 예약 가능", trialNote: "머신 필라테스 체험(60분)도 예약하실 수 있습니다. 남성분도 받으실 수 있습니다. 체험 요금은 ¥3,000이며, 당일 등록 시 무료입니다. 예약 가능한 날짜와 시간은 예약 페이지에서 확인해 주세요.", trialBtn: "머신 필라테스 체험 예약" },
     numbers: { kicker: "Numbers", title: "숫자로 보는 Salute", items: [
-      { value: "¥0", label: "입회비" }, { value: "¥4,750~", label: "1회 요금" }, { value: "5.0", label: "Google 평점" }, { value: "140+", label: "월간 지도 실적" },
+      { value: "¥0", label: "입회비" }, { value: "¥4,750~", label: "1회 요금" }, { value: "5.0", label: "Google 평점" }, { value: "1:1", label: "완전 프라이빗 트레이닝" },
     ] },
     trainer: { kicker: "Trainer", title: "트레이너 소개", qualLabel: "자격", careerLabel: "경력", messageLabel: "메시지", greetingLabel: "트레이너 인사말", members: [
       { name: "宗本 寛太", nameRoman: "Munemoto Kanta", role: "Salute 고쇼미나미 대표 트레이너", qual: "영양사", career: "시조 카라스마의 퍼스널 트레이닝 짐에서 점장으로 근무. 월 140팀 이상 지도 경험. 2024년 11월부터 Salute 고쇼미나미 트레이너로 부임. 또한 피지크 대회 출전 경험이 있어 감량부터 몸만들기까지의 과정을 직접 경험했으며, 그 경험을 운동이 처음이신 분 한 분 한 분에게 맞춘 지도에 활용하고 있다.", message: "「운동이 익숙하지 않으신 분, 헬스장이 처음이신 분도 안심하세요. 여러분의 목표를 향해 전력으로 서포트해 드리겠습니다!」", greetingParagraphs: [
@@ -368,7 +373,7 @@ export const translations: Record<Lang, Dict> = {
       { name: "월 4회 플랜", price: "¥22,000", perSession: "1회 ¥5,500", description: "건강 유지와 운동 부족 해소", features: ["1회 50분 + 스트레칭 10분", "월 최대 4회", "머신 필라테스(50분)도 선택 가능", "빈손으로 OK"] },
       { name: "월 6회 플랜", price: "¥30,000", perSession: "1회 ¥5,000", description: "주 1회 이상 트레이닝하고 싶은 분께", features: ["1회 50분 + 스트레칭 10분", "월 최대 6회", "머신 필라테스(50분)도 선택 가능", "빈손으로 OK"] },
       { name: "월 8회 플랜", price: "¥38,000", perSession: "1회 ¥4,750", description: "다이어트와 바디 메이킹에", features: ["1회 50분 + 스트레칭 10분", "월 최대 8회", "머신 필라테스(50분)도 선택 가능", "빈손으로 OK"] },
-    ], dropIn: { name: "1회 이용 (교토 여행객용)", price: "¥8,000", perSession: "1회", description: "회원가입 없이 1회 이용 가능. 교토 여행 중에도 이용하기 좋습니다.", features: ["50분 1:1 트레이닝", "회원가입 불필요", "운동복・신발 무료 제공", "간단한 영어 응대 가능"] }, cta: "체험 예약" },
+    ], dropIn: { name: "1회 이용 (교토 여행객용)", price: "¥8,000", perSession: "1회", description: "회원가입 없이 1회 이용 가능. 교토 여행 중에도 이용하기 좋습니다.", features: ["50분 1:1 트레이닝", "회원가입 불필요", "운동복・신발 무료 제공", "번역 앱으로 모국어 그대로 소통"] }, cta: "체험 예약" },
     flow: { kicker: "Flow", title: "체험 세션 안내", steps: [
       { title: "온라인 예약", description: "예약 폼에서 원하시는 날짜와 시간을 선택해 주세요. 약 30초면 예약이 완료됩니다.", imageAlt: "스마트폰으로 체험 세션을 예약하는 모습" },
       { title: "카운셀링 + 트레이닝", description: "간단한 상담 후, 50분간의 퍼스널 트레이닝을 체험하실 수 있습니다. 빈손으로 오시면 됩니다.", imageAlt: "트레이너가 태블릿을 보여 주며 상담하는 모습" },
@@ -382,13 +387,13 @@ export const translations: Record<Lang, Dict> = {
       { question: "운동 경험이 없는데 괜찮나요?", answer: "물론입니다. 대부분의 고객이 처음 시작하시는 분들입니다. 체력과 목표에 맞춰 트레이너가 꼼꼼하게 지도합니다." },
       { question: "준비물이 필요한가요?", answer: "필요 없습니다. 운동복・신발・수건・물 모두 무료로 준비되어 있습니다." },
       { question: "여행 중에 1회만 이용할 수도 있나요?", answer: "네, 가능합니다. 1회 이용 요금은 ¥8,000이며 회원가입은 필요하지 않습니다. 운동복과 장비 모두 무료로 제공되며, 웹사이트 또는 Instagram DM으로 예약하실 수 있습니다." },
-      { question: "영어로도 소통이 가능한가요?", answer: "트레이너는 기본적인 영어로 트레이닝을 진행할 수 있으며, 자세한 내용은 번역 도구를 활용해 안내해 드립니다. 외국인 관광객도 부담 없이 이용하실 수 있습니다." },
+      { question: "일본어를 못해도 괜찮나요? 한국어로 소통할 수 있나요?", answer: "네. 트레이너는 일본어로 말하고 번역 앱을 사용하므로, 한국어·영어 등 번역 앱이 지원하는 언어로 원활하게 소통하실 수 있습니다. LINE이나 Instagram 메시지도 모국어로 보내 주시면 번역해서 답장해 드립니다." },
       { question: "최소 계약 기간이 있나요?", answer: "계약 기간 제약은 없으며, 1개월부터 시작하실 수 있습니다." },
       { question: "요금 외에 추가 비용이 있나요?", answer: "플랜 요금 외에 반드시 드는 비용은 없습니다. 입회비・사무수수료 ¥0, 운동복・신발・수건・물 모두 무료입니다." },
       { question: "가장 가까운 역은 어디인가요?", answer: "지하철 마루타마치역에서 도보 8분, 게이한 진구마루타마치역에서도 도보 8분입니다." },
       { question: "예약 변경이나 취소가 가능한가요?", answer: "예약 변경·취소는 전날 23:59까지 앱에서 하시면 세션이 차감되지 않습니다. 예약 당일(0:00 이후)의 변경·취소 및 예약 당일에 방문하지 않으신 경우에는 죄송하지만 세션 1회가 차감됩니다. 당일에 일정을 변경하시는 경우에도 변경 전 예약이 차감됩니다. 같은 날 안에서 예약보다 늦은 시간으로의 변경은 앱에서 차감 없이 가능합니다. 예약 시간은 트레이너가 1:1로 담당하며 공간과 함께 한 분을 위해 확보해 두기 때문에, 당일 요청으로는 다른 고객님께 넘겨드릴 수 없습니다. 또한 대체 예약이 다음 주에 몰리면 모두가 원하는 시간을 잡기 어려워집니다. 대체 예약은 빈자리 상황에 따라 선착순으로 받습니다. 저희 사정으로 변경을 부탁드리는 경우에는 차감하지 않습니다. 모든 분께 공평하게 예약 시간을 드리기 위해 양해와 협조를 부탁드립니다." },
     ] },
-    access: { kicker: "Access", title: "오시는 길", intro: "지하철 마루타마치역에서 도보 8분. 4번 출구로 나와 마루타마치도리를 따라 동쪽으로 직진하시면, 플라자 고쇼미나미 2층에 위치해 있습니다. 게이한 진구마루타마치역에서도 도보 8분입니다.", addressLabel: "주소", addressLines: ["604-0981", "교토시 나카교구 비샤몬초 533-1 플라자 고쇼미나미 2층"], stationLabel: "가까운 역", stations: ["교토시버스 「사이반쇼마에」 도보 3분", "교토시영지하철 「마루타마치」 도보 8분", "게이한 「진구마루타마치」 도보 8분", "교토시영지하철 「교토시야쿠쇼마에」 도보 10분"], hoursLabel: "영업시간", hoursText: "10:00~23:00 (완전 예약제)", hoursSub: "부정기 휴무 / 영업시간 외에도 예약 가능한 경우가 있습니다", contactLabel: "문의", contactText: "공식 LINE 또는 Instagram DM으로 문의해 주세요.", note: "※자전거로 오시는 분은 건물 1층 계단 옆 공간에 세워주세요. ※주차장은 주변 코인 주차장을 이용해 주세요.", sponsorsLabel: "협찬 기업" },
+    access: { kicker: "Access", title: "오시는 길", intro: "지하철 마루타마치역에서 도보 8분. 4번 출구로 나와 마루타마치도리를 따라 동쪽으로 직진하시면, 플라자 고쇼미나미 2층에 위치해 있습니다. 게이한 진구마루타마치역에서도 도보 8분입니다.", addressLabel: "주소", addressLines: ["604-0981", "교토시 나카교구 비샤몬초 533-1 플라자 고쇼미나미 2층"], stationLabel: "가까운 역", stations: ["교토시버스 「사이반쇼마에」 도보 3분", "교토시영지하철 「마루타마치」 도보 8분", "게이한 「진구마루타마치」 도보 8분", "교토시영지하철 「교토시야쿠쇼마에」 도보 10분"], hoursLabel: "영업시간", hoursText: "10:00~23:00 (완전 예약제)", hoursSub: "부정기 휴무 / 영업시간 외에도 예약 가능한 경우가 있습니다", contactLabel: "문의", contactText: "공식 LINE 또는 Instagram DM으로 문의해 주세요. 모국어로 보내 주셔도 번역해서 답장해 드립니다.", note: "※자전거로 오시는 분은 건물 1층 계단 옆 공간에 세워주세요. ※주차장은 주변 코인 주차장을 이용해 주세요.", sponsorsLabel: "협찬 기업" },
     footer: { blog: "블로그", app: "공식 앱", line: "LINE", instagram: "Instagram", terms: "이용약관", privacy: "개인정보 처리방침", tokusho: "특정상거래법 표기", copyright: "퍼스널 트레이닝 짐 Salute 고쇼미나미", address: "교토시 나카교구 비샤몬초 533-1 플라자 고쇼미나미 2층" },
     mobileCta: "체험 예약 →",
     languageLabel: "언어",

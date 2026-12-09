@@ -2,25 +2,28 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Check, MapPin, Train, Instagram, Mail, MessageCircle } from "lucide-react";
 import { trackCtaClick } from "@/lib/analytics";
+import LanguageLinks from "@/components/LanguageLinks";
 
 const BASE = "https://kyoto-salute.com";
 const VISITOR_URL = "https://app.kyoto-salute.com/drop-in/ceda19b0-d5e0-4928-ab2e-996a0b823af4";
 const DROPIN_DESC =
-  "Drop-in personal training in Kyoto for travelers. One 50-min session ¥8,000, no membership, English-speaking trainer, all gear provided. 8 min from Marutamachi Station, near the Kyoto Imperial Palace.";
+  "Drop-in personal training in Kyoto for travelers. One 50-min 1-on-1 session ¥8,000, no membership, all gear provided. Our trainer speaks Japanese and talks with you through a translation app, so you can use your own language. 8 min from Marutamachi Station, near the Kyoto Imperial Palace.";
 const DROPIN_TITLE =
-  "Drop-in Personal Training in Kyoto (English-Speaking) | ¥8,000 Single Session | Salute";
+  "Drop-in Personal Training in Kyoto | ¥8,000 Single Session, No Membership | Salute";
 
 const DropIn = () => {
   const included = [
     "50-minute 1-on-1 personal training session",
-    "Certified nutritionist trainer (English-speaking)",
+    "Certified nutritionist trainer",
+    "Talk in your own language through a translation app",
     "All sportswear, shoes, towels & water provided",
     "Personalized workout based on your goals",
     "No membership or sign-up required",
   ];
 
   const faqs = [
-    { q: "Do I need to speak Japanese?", a: "No. Your trainer speaks English and guides you through the whole session." },
+    { q: "Do I need to speak Japanese?", a: "No. Your trainer speaks Japanese and uses a translation app, so you can talk smoothly in English or any other language the app supports." },
+    { q: "Can I message you in my own language?", a: "Yes. Send us a DM on Instagram or a message on LINE in your own language — we translate it and reply." },
     { q: "Do I need a membership?", a: "No. Drop-in is a single session with no sign-up or commitment." },
     { q: "What should I bring?", a: "Nothing — sportswear, shoes, towel and water are all provided." },
     { q: "How do I get there?", a: "An 8-minute walk from Marutamachi Station, near the Kyoto Imperial Palace. About 15 minutes from downtown or Kyoto Station by subway." },
@@ -114,13 +117,13 @@ const DropIn = () => {
             Drop-in Personal Training in Kyoto
           </h1>
           <p className="text-gold font-body text-base md:text-lg mb-4 tracking-wide">
-            English-speaking trainer — no Japanese needed.
+            Welcome, whatever your language — we talk through a translation app.
           </p>
           <p className="text-lg md:text-xl text-muted-foreground font-body mb-4 leading-relaxed">
             Keep your fitness routine while traveling. No membership needed.
           </p>
           <p className="text-base text-muted-foreground font-body mb-10 leading-relaxed max-w-2xl mx-auto">
-            A drop-in gym for tourists and travelers in Kyoto. Book a single one-time session with an English-speaking personal trainer, right near the Kyoto Imperial Palace (Gosho).
+            A drop-in gym for tourists and travelers in Kyoto. Book a single one-time session with a personal trainer, right near the Kyoto Imperial Palace (Gosho).
           </p>
           <a
             href={VISITOR_URL}
@@ -174,7 +177,7 @@ const DropIn = () => {
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {[
-              { n: "01", t: "Get in Touch", d: "Send us a DM on Instagram or a message on LINE." },
+              { n: "01", t: "Get in Touch", d: "Send us a DM on Instagram or a message on LINE in your own language — we translate it and reply." },
               { n: "02", t: "Pick a Time", d: "Tell us your preferred date and time." },
               { n: "03", t: "Show Up & Train", d: "Just come — we provide everything you need!" },
             ].map((s) => (
@@ -262,7 +265,7 @@ const DropIn = () => {
             <ul className="space-y-3 text-left max-w-xl mx-auto font-body text-muted-foreground">
               <li className="flex items-start gap-3">
                 <Check className="w-5 h-5 text-gold shrink-0 mt-1" />
-                <span>Over 140 clients trained per month</span>
+                <span>Experienced in one-on-one personal training</span>
               </li>
               <li className="flex items-start gap-3">
                 <Check className="w-5 h-5 text-gold shrink-0 mt-1" />
@@ -304,6 +307,13 @@ const DropIn = () => {
               <Mail className="w-4 h-4" /> Email
             </a>
           </div>
+          <LanguageLinks
+            current="en"
+            label="Language"
+            listClassName="flex flex-wrap justify-center gap-x-5 gap-y-2"
+            linkClassName="text-footer-foreground/60 hover:text-gold text-xs transition-colors font-body"
+            currentClassName="text-gold text-xs font-body"
+          />
           <p className="text-footer-foreground/40 text-xs font-body">
             © {new Date().getFullYear()} Salute Goshominami
           </p>
