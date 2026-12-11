@@ -663,7 +663,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "4 min",
     thumbnail: blogDropIn,
     metaDescription:
-      "Looking for a personal training gym in Kyoto? Salute Goshominami offers drop-in sessions for travelers. ¥8,000 per session. All sportswear provided. No membership needed. Talk in your own language via a translation app. 8 min from Marutamachi Station.",
+      "Looking for a personal training gym in Kyoto? Salute Goshominami offers drop-in sessions for travelers. ¥8,000 per session. All sportswear provided. No membership needed. 8 min from Marutamachi Station.",
     content: `
     <p><strong>For travelers visiting Kyoto:</strong> we offer single drop-in sessions with no membership. <a href="/drop-in">See our English drop-in page →</a></p>
     <p>Traveling to Kyoto and don't want to skip your workout? You don't have to.</p>
@@ -694,7 +694,7 @@ export const blogPosts: BlogPost[] = [
     <p><strong>Step 2: Training (50 min)</strong> — A fully customized workout based on your goals. Whether you want strength training, fat burning, posture work, or just a good sweat, your trainer will design the perfect session.</p>
     <p><strong>Step 3: Cool down & advice (5 min)</strong> — Stretching and quick nutrition tips from our certified nutritionist trainer.</p>
     <h2>Do I Need to Speak Japanese?</h2>
-    <p>No. Our trainer speaks Japanese and uses a translation app during the session, so you can talk smoothly about exercises, form or anything else in English or any other language the app supports. You can also message us on Instagram or LINE in your own language — we translate and reply.</p>
+    <p>Our trainer speaks Japanese and uses a translation app to communicate with you during the session.</p>
     <h2>Why Train at Salute Goshominami?</h2>
     <p>Many gyms require a membership. At Salute Goshominami, travelers can book a single drop-in session — no membership, no commitment.</p>
     <p>Here's what makes us different:</p>

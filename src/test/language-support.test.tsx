@@ -3,19 +3,20 @@ import fs from "node:fs";
 import path from "node:path";
 import { render, screen, cleanup } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { translations, LANGS, LANG_PATH, HTML_LANG, type Lang } from "@/i18n/translations";
+import { translations, LANGS, HTML_LANG, type Lang } from "@/i18n/translations";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 import { blogPosts } from "@/data/blog-posts";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 
-// 海外の方への言葉の対応（2026-12-09 オーナー確認）：
-// - トレーナーは日本語で話す。英語などの外国語は話さない
-// - 海外の方とは、会話に支障の出ない翻訳アプリを使って、その方の言葉でやり取りする
-// - LINE・Instagram の DM も、翻訳して返信する
+// 海外の方への言葉の扱い（オーナー確認）：
+// - トレーナーは日本語で話す。英語などの外国語は話さない（2026-12-09）
+// - 「多言語対応」のアピールはしない（2026-12-11）。トップの一文・言語リンク・説明文などには出さない
+// - 英語・中国語・韓国語のよくある質問・/drop-in・英語ブログにもとからある言葉の質問の枠
+//   （以前は「英語で案内できるか」という質問だった。/drop-in だけはもとから「日本語が話せなくても大丈夫？」）は、
+//   「日本語が話せなくても大丈夫？」に「トレーナーは日本語で話し、セッション中は翻訳アプリを使う」という事実だけを短く答える
 // 「簡単な英語で案内」「English-speaking trainer」のような、英語が話せるように読める書き方は、どの言語でもしない。
-// 「どの言語でも」と言うときは、翻訳アプリという条件を同じ文に書く。
 
 const root = path.resolve(__dirname, "../..");
 const read = (p: string) => fs.readFileSync(path.join(root, p), "utf-8");
@@ -48,25 +49,6 @@ function siteFiles(): string[] {
   return files;
 }
 
-// 通じることを約束しすぎる言い方（オーナーの言う「会話に支障の出ない翻訳アプリ」より強い約束）
-const OVERPROMISE = [/言葉の壁(?:がな|はな|なし|をなく)|完璧に(?:通じ|伝わ)|no language barrier/i];
-
-// 「どの言語でも」のような言い方（同じ文に翻訳アプリの条件が要る）
-const ANY_LANGUAGE = /どの言語|何語でも|どんな言葉でも|any (?:other )?language|all languages|任何语言|任何語言|모든 언어|어떤 언어/i;
-const ANY_TOOL = /翻訳アプリ|translation app|翻译软件|翻譯App|번역 앱/i;
-
-/** 文に分ける（。！？ と、英語の . ! ? のあとの空白で区切る）。HTML のタグは外す */
-const sentences = (text: string) =>
-  text
-    .replace(/<[^>]+>/g, " ")
-    .split(/(?<=[。！？])|(?<=[.!?])\s+/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-
-/** translations の中の文字列をすべて集める */
-const strings = (v: unknown): string[] =>
-  typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === "object" ? Object.values(v).flatMap(strings) : [];
-
 // トレーナーが英語（外国語）を話せるように読める書き方
 const SPEAKS_ENGLISH = [
   /English[\s-]?speaking/i,
@@ -83,6 +65,12 @@ const SPEAKS_ENGLISH = [
   /기본적인 영어|간단한 영어|영어 응대|영어로도 소통/,
 ];
 
+// 通じることを約束しすぎる言い方
+const OVERPROMISE = [/言葉の壁(?:がな|はな|なし|をなく)|完璧に(?:通じ|伝わ)|no language barrier/i];
+
+// 「どの言語でも」のような、多言語対応をうたう言い方
+const ANY_LANGUAGE = /どの言語|何語でも|どんな言葉でも|ご自分の言葉|any (?:other )?language|all languages|(?:whatever )?your (?:own )?language|own language|任何语言|任何語言|母语|母語|모든 언어|어떤 언어|모국어/i;
+
 /** 言語ごとの「翻訳アプリ」 */
 const TOOL: Record<Lang, RegExp> = {
   ja: /翻訳アプリ/,
@@ -91,18 +79,25 @@ const TOOL: Record<Lang, RegExp> = {
   zhTW: /翻譯App/,
   ko: /번역 앱/,
 };
+const ANY_TOOL = /翻訳|translation|翻译|翻譯|번역/i;
 
-/** 言語ごとの「（DM・LINE も）翻訳して返信する」 */
-const REPLY: Record<Lang, RegExp> = {
-  ja: /翻訳してお返事します/,
-  en: /we translate (?:your message )?and reply/i,
-  zh: /翻译后回复/,
-  zhTW: /翻譯後回覆/,
-  ko: /번역해서 답장/,
-};
+/** 「（DM・LINE も）翻訳して返信する」 */
+const REPLY = /翻訳してお返事|we translate|翻译后回复|翻譯後回覆|번역해서 답장/i;
 
 const findAll = (text: string, patterns: RegExp[]) =>
   patterns.map((re) => text.normalize("NFKC").match(re)?.[0]).filter((m): m is string => Boolean(m));
+
+/** 文に分ける（。！？ と、英語の . ! ? のあとの空白で区切る）。HTML のタグは外す */
+const sentences = (text: string) =>
+  text
+    .replace(/<[^>]+>/g, " ")
+    .split(/(?<=[。！？])|(?<=[.!?])\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+/** translations の中の文字列をすべて集める */
+const strings = (v: unknown): string[] =>
+  typeof v === "string" ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === "object" ? Object.values(v).flatMap(strings) : [];
 
 describe("トレーナーが英語を話せるように読める書き方をしない", () => {
   it("サイトのどこにも残っていない（自動生成のブログ記事も含む）", () => {
@@ -114,27 +109,6 @@ describe("トレーナーが英語を話せるように読める書き方をし�
       findAll([p.title, p.metaDescription, p.content].join("\n"), [...SPEAKS_ENGLISH, ...OVERPROMISE]).map((m) => `${p.slug}: ${m}`),
     );
     expect(posts).toEqual([]);
-  });
-
-  it("「どの言語でも」のように書く文には、同じ文に翻訳アプリの条件がある（画面の文・/drop-in・ブログ記事）", () => {
-    const texts = [
-      ...LANG_CODES.flatMap((l) => strings(translations[l])),
-      read("src/pages/DropIn.tsx"),
-      ...blogPosts.flatMap((p) => [p.title, p.metaDescription, p.content]),
-    ];
-    const bad = texts.flatMap(sentences).filter((s) => ANY_LANGUAGE.test(s) && !ANY_TOOL.test(s));
-    expect(bad).toEqual([]);
-  });
-
-  it("翻訳アプリの条件の見張りが、言い切りを見つけ、条件付きの文は通す", () => {
-    const check = (s: string) => sentences(s).filter((x) => ANY_LANGUAGE.test(x) && !ANY_TOOL.test(x));
-    expect(check("Send us a DM in any language; we translate and reply.")).not.toEqual([]);
-    expect(check("どの言語でも対応します。")).not.toEqual([]);
-    expect(check("No. Our trainers use a translation app, so you can talk in English or any other language the app supports.")).toEqual([]);
-  });
-
-  it("英語のページ・中国語・韓国語の数字の欄に、前の職場の「月140組以上」を今の実績のように出さない", () => {
-    for (const l of NON_JA) expect(JSON.stringify(translations[l].numbers.items), l).not.toMatch(/140/);
   });
 
   const SHOULD_MATCH = [
@@ -155,66 +129,99 @@ describe("トレーナーが英語を話せるように読める書き方をし�
     "No language barrier at all.",
   ];
   const SHOULD_PASS = [
-    "No. Our trainers speak Japanese and use a translation app, so you can talk with us smoothly in English or any other language the app supports.",
-    "Welcome, whatever your language — we talk through a translation app",
+    "Our trainers speak Japanese and use a translation app to communicate with you during the session.",
     "English",
-    "トレーナーは日本語で話し、翻訳アプリを使って、英語・中国語・韓国語など、アプリが対応している言葉でスムーズにやり取りします。",
-    "您可以用中文、英语等翻译软件支持的语言顺畅沟通。",
-    "한국어·영어 등 번역 앱이 지원하는 언어로 원활하게 소통하실 수 있습니다.",
+    "教练说日语，训练时会借助翻译软件与您沟通。",
+    "트레이너는 일본어로 말하며, 트레이닝 중에는 번역 앱을 사용해 소통합니다.",
   ];
   it.each(SHOULD_MATCH)("見つける：%s", (s) => expect(findAll(s, [...SPEAKS_ENGLISH, ...OVERPROMISE])).not.toEqual([]));
   it.each(SHOULD_PASS)("正しい文には反応しない：%s", (s) => expect(findAll(s, [...SPEAKS_ENGLISH, ...OVERPROMISE])).toEqual([]));
-});
 
-describe("翻訳アプリで、ご自分の言葉のまま話せる", () => {
-  it.each(LANG_CODES)("%s: よくあるご質問に、言葉の質問が1つあり、翻訳アプリでやり取りすること・メッセージも翻訳して返すことを書いている", (lang) => {
-    const items = translations[lang].faq.items.filter((i) => TOOL[lang].test(i.answer));
-    expect(items).toHaveLength(1);
-    expect(items[0].answer).toMatch(REPLY[lang]);
-    expect(items[0].answer).toMatch(/LINE/);
-    expect(items[0].answer).toMatch(/Instagram/);
+  it("英語・中国語・韓国語の数字の欄に、前の職場の「月140組以上」を今の実績のように出さない", () => {
+    for (const l of NON_JA) expect(JSON.stringify(translations[l].numbers.items), l).not.toMatch(/140/);
   });
 
-  it("日本語の答えは、index.html の FAQPage（検索エンジン向け）と同じ文面", () => {
-    const ja = translations.ja.faq.items.find((i) => TOOL.ja.test(i.answer))!;
-    const blocks = [...read("index.html").matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) =>
-      JSON.parse(m[1]),
-    );
-    const faq = blocks.find((b) => b["@type"] === "FAQPage");
-    const q = faq.mainEntity.find((e: { name: string }) => e.name === ja.question);
-    expect(q, "FAQPage に言葉の質問がない").toBeTruthy();
-    expect(q.acceptedAnswer.text).toBe(ja.answer);
-  });
-
-  it.each(LANG_CODES)("%s: トップの最初の画面に、翻訳アプリの一文がある", (lang) => {
-    expect(translations[lang].hero.langNote).toMatch(TOOL[lang]);
-  });
-
-  it.each(NON_JA)("%s: 単発プランのカード・検索結果の説明文・お問い合わせにも、翻訳アプリ（翻訳して返信）がある", (lang) => {
-    const t = translations[lang];
-    expect(t.pricing.dropIn.features.join(" ")).toMatch(TOOL[lang]);
-    expect(t.meta.description).toMatch(TOOL[lang]);
-    expect(t.access.contactText).toMatch(REPLY[lang]);
-  });
-
-  it("日本語のお問い合わせにも、翻訳して返すことを書いている", () => {
-    expect(translations.ja.access.contactText).toMatch(REPLY.ja);
-  });
-
-  it("旅行者向けページ（/drop-in）と英語のブログ記事も、翻訳アプリで、前の職場の実績（月140組以上）を今のように書かない", () => {
-    const dropIn = read("src/pages/DropIn.tsx");
-    expect(dropIn).toMatch(TOOL.en);
-    expect(dropIn).not.toMatch(/140\+?\s*clients/i);
+  it("旅行者向けページ（/drop-in）と英語のブログ記事にも、前の職場の実績（月140組以上）を今のように書かない", () => {
+    expect(read("src/pages/DropIn.tsx")).not.toMatch(/140\+?\s*clients/i);
     const post = blogPosts.find((p) => p.slug === "drop-in-personal-training-kyoto")!;
-    expect(post.content).toMatch(TOOL.en);
     expect(post.content).not.toMatch(/140\+?\s*clients/i);
   });
+});
 
-  it("ブログ自動生成の前提に、言葉の決まりがある", () => {
+describe("多言語対応のアピールはしない（2026-12-11 オーナーの判断）", () => {
+  it("「どの言語でも」のような、多言語対応をうたう文がない（画面の文・/drop-in・ブログ記事）", () => {
+    const texts = [
+      ...LANG_CODES.flatMap((l) => strings(translations[l])),
+      read("src/pages/DropIn.tsx"),
+      ...blogPosts.flatMap((p) => [p.title, p.metaDescription, p.content]),
+    ];
+    expect(texts.flatMap(sentences).filter((s) => ANY_LANGUAGE.test(s))).toEqual([]);
+  });
+
+  it.each(LANG_CODES)("%s: トップの一文・検索結果の説明文・お問い合わせ・単発プランのカードで、翻訳や言葉の対応をうたわない", (lang) => {
+    const t = translations[lang];
+    expect("langNote" in t.hero).toBe(false);
+    expect(t.meta.description).not.toMatch(ANY_TOOL);
+    expect(t.access.contactText).not.toMatch(ANY_TOOL);
+    expect(t.pricing.dropIn.features.join(" ")).not.toMatch(ANY_TOOL);
+  });
+
+  it("日本語のよくある質問と、検索エンジン向けの FAQPage に、言葉の質問を足さない", () => {
+    expect(translations.ja.faq.items.filter((i) => /日本語が話せ|海外の方|翻訳/.test(i.question + i.answer))).toEqual([]);
+    expect(read("index.html")).not.toMatch(/日本語が話せない海外の方|翻訳アプリ/);
+  });
+
+  it.each(NON_JA)("%s: もとからある言葉の質問の枠では、日本語で話し翻訳アプリを使う、という事実だけを短く答える", (lang) => {
+    const items = translations[lang].faq.items.filter((i) => TOOL[lang].test(i.answer));
+    expect(items).toHaveLength(1);
+    expect(items[0].answer).not.toMatch(REPLY);
+    expect(items[0].answer).not.toMatch(ANY_LANGUAGE);
+  });
+
+  it("/drop-in と英語ブログ記事では、翻訳アプリは「日本語が話せなくても大丈夫？」の答えの1回だけ。翻訳して返信する・ご自分の言葉で、とはうたわない", () => {
+    const count = (s: string) => (s.match(/translation app/gi) ?? []).length;
+    const dropIn = read("src/pages/DropIn.tsx");
+    expect(count(dropIn)).toBe(1);
+    expect(dropIn).not.toMatch(REPLY);
+    expect(dropIn).not.toMatch(ANY_LANGUAGE);
+    const post = blogPosts.find((p) => p.slug === "drop-in-personal-training-kyoto")!;
+    expect(count(post.content)).toBe(1);
+    expect(count(post.metaDescription)).toBe(0);
+    expect([post.title, post.metaDescription, post.content].join("\n")).not.toMatch(REPLY);
+  });
+
+  it("ブログ記事では、旅行者向けの英語の記事のほかは、翻訳アプリに触れない（自動生成の記事も含む）", () => {
+    const hits = blogPosts
+      .filter((p) => p.slug !== "drop-in-personal-training-kyoto")
+      .filter((p) => /翻訳アプリ|translation app/i.test([p.title, p.metaDescription, p.content].join("\n")))
+      .map((p) => p.slug);
+    expect(hits).toEqual([]);
+  });
+
+  it("ブログ自動生成の前提に、外国語での対応には触れない決まりがある", () => {
     const gen = read("scripts/generate-blog-post.mjs");
     expect(gen).toContain("トレーナーは日本語で話す");
-    expect(gen).toContain("翻訳アプリ");
+    expect(gen).toContain("外国語での対応（英語・多言語・翻訳アプリなど）には触れない");
     expect(gen).toContain("トレーナーが英語などの外国語を話せるように読める書き方はしない");
+  });
+
+  it.each(LANG_CODES)("%s: トップとページの一番下に、言語リンクの列を出さない（言語の切り替えは画面上部のメニューだけ）", (lang) => {
+    const { container } = render(
+      <MemoryRouter>
+        <LanguageProvider lang={lang}>
+          <HeroSection />
+          <Footer />
+        </LanguageProvider>
+      </MemoryRouter>,
+    );
+    expect(container.querySelectorAll("a[hreflang]")).toHaveLength(0);
+    for (const href of ["/en", "/zh", "/zh-tw", "/ko"]) expect(container.querySelector(`a[href="${href}"]`), href).toBeNull();
+    cleanup();
+  });
+
+  it("/drop-in にも、言語リンクの列を置かない", () => {
+    const dropIn = read("src/pages/DropIn.tsx");
+    expect(dropIn).not.toMatch(/LanguageLinks|to="\/(?:en|zh|zh-tw|ko)"|href="\/(?:en|zh|zh-tw|ko)"/);
   });
 });
 
@@ -226,53 +233,6 @@ describe("Google や AI が読めるように", () => {
       </LanguageProvider>,
     );
     for (const item of translations[lang].faq.items) expect(screen.getByText(item.answer)).toBeInTheDocument();
-    cleanup();
-  });
-
-  it.each(LANG_CODES)("%s: ページの一番下に、5つの言語へのリンク（普通のリンク）がある", (lang) => {
-    const { container } = render(
-      <MemoryRouter>
-        <LanguageProvider lang={lang}>
-          <Footer />
-        </LanguageProvider>
-      </MemoryRouter>,
-    );
-    for (const l of LANG_CODES) {
-      const a = container.querySelector(`a[href="${LANG_PATH[l]}"][hreflang="${HTML_LANG[l]}"]`);
-      expect(a, `${l} へのリンクがない`).not.toBeNull();
-    }
-    cleanup();
-  });
-
-  it("フッターの「今の言語」の目印は、言語ごとのホームでだけ付く（ブログ記事などでは付けない）", () => {
-    const home = render(
-      <MemoryRouter initialEntries={["/en"]}>
-        <LanguageProvider lang="en">
-          <Footer />
-        </LanguageProvider>
-      </MemoryRouter>,
-    );
-    expect(home.container.querySelector('a[aria-current="true"]')?.getAttribute("href")).toBe("/en");
-    cleanup();
-    const post = render(
-      <MemoryRouter initialEntries={["/blog/drop-in-personal-training-kyoto"]}>
-        <Footer />
-      </MemoryRouter>,
-    );
-    expect(post.container.querySelector('a[aria-current]')).toBeNull();
-    cleanup();
-  });
-
-  it("日本語のトップでは、翻訳アプリの一文と、ほかの4つの言語へのリンクを出す", () => {
-    const { container } = render(
-      <MemoryRouter>
-        <LanguageProvider lang="ja">
-          <HeroSection />
-        </LanguageProvider>
-      </MemoryRouter>,
-    );
-    expect(screen.getByText(translations.ja.hero.langNote)).toBeInTheDocument();
-    for (const l of NON_JA) expect(container.querySelector(`a[href="${LANG_PATH[l]}"]`), l).not.toBeNull();
     cleanup();
   });
 
