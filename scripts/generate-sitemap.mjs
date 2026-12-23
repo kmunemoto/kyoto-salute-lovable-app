@@ -13,6 +13,8 @@ const SITEMAP_FILE = path.join(ROOT, "public/sitemap.xml");
 const BASE = "https://kyoto-salute.com";
 // マシンピラティス体験の案内ページ（/pilates-trial）の内容を変えて公開した日。ページを直したら更新する
 const PILATES_TRIAL_UPDATED = "2026-10-31";
+// ホーム（日本語）のタイトルを変えて公開した日。ブログの最新記事のほうが新しければ、そちらの日付を使う
+const HOME_UPDATED = "2026-12-23";
 
 // Post objects list `slug` then `date` (both quoted); the type declaration uses
 // `slug: string;` / `date: string;` (no quotes) so it is not matched.
@@ -37,7 +39,7 @@ export function writeSitemap() {
   const push = (loc, lastmod, changefreq, priority) =>
     urls.push({ loc, lastmod, changefreq, priority });
 
-  push(`${BASE}/`, latest, "weekly", "1.0");
+  push(`${BASE}/`, latest > HOME_UPDATED ? latest : HOME_UPDATED, "weekly", "1.0");
   push(`${BASE}/en`, latest, "weekly", "0.9");
   push(`${BASE}/zh`, latest, "weekly", "0.9");
   push(`${BASE}/zh-tw`, latest, "weekly", "0.9");
