@@ -7,7 +7,8 @@ import { PILATES_TRIAL_PAGE, PILATES_TRIAL_URL } from "@/lib/booking";
 import { PILATES_TRIAL_SEO, PRERENDER_PAGES, SITE_URL } from "@/lib/seo-pages";
 import { pageFileName, rewriteHead } from "@/lib/prerender-head";
 
-// 「パーソナル（1対1）のピラティスもやっている」ことを、検索結果・共有したときの表示・サイト内のリンク・ブログで伝える。
+// 「パーソナル（1対1）のピラティスもやっている」ことを、検索結果の説明文・共有したときの表示・サイト内のリンク・ブログで伝える。
+// ホームのタイトルにはピラティスを入れない（2026-12-23 オーナーの判断）。
 // 「パーソナル」は検索向けの欄（タイトル・説明文・構造化データ）で使い、画面の文では「1対1」と書く。
 
 const root = path.resolve(__dirname, "../..");
@@ -20,10 +21,21 @@ afterEach(async () => {
 });
 
 describe("検索結果に出るタイトル・説明文", () => {
-  it("ホーム：タイトルと説明文に「1対1のマシンピラティス」がある", () => {
-    const { title, description } = translations.ja.meta;
-    expect(title).toContain("1対1のマシンピラティス");
-    expect(title.startsWith("御所南のパーソナルジム Salute")).toBe(true); // いまの順位の土台は変えない
+  // 2026-10-31 にピラティスを入れたとき、「中京区」がタイトルから消えた。地名（京都市中京区・御所南・丸太町駅）が欠けないように見張る
+  it("ホーム：タイトルは「京都市中京区のパーソナルジム Salute御所南」で始まり、丸太町駅も入る。ピラティスは書かない", () => {
+    const { title } = translations.ja.meta;
+    expect(title.startsWith("京都市中京区のパーソナルジム Salute御所南")).toBe(true);
+    expect(title).toContain("丸太町駅");
+    expect(title).not.toMatch(/ピラティス|Pilates/i);
+  });
+
+  it("ホーム：タイトルは、スマホの検索結果で途中で切れない長さ（全角30文字分まで）", () => {
+    const width = [...translations.ja.meta.title].reduce((w, c) => w + (c.charCodeAt(0) < 0x100 ? 0.5 : 1), 0);
+    expect(width).toBeLessThanOrEqual(30);
+  });
+
+  it("ホーム：説明文に「1対1のマシンピラティス」がある", () => {
+    const { description } = translations.ja.meta;
     expect(description).toContain("1対1のマシンピラティス");
     expect(description).not.toMatch(/改善/);
   });
@@ -35,6 +47,13 @@ describe("検索結果に出るタイトル・説明文", () => {
     ].map((m) => m[1] ?? m[2]);
     expect(titles).toHaveLength(3);
     for (const t of titles) expect(t).toBe(translations.ja.meta.title);
+  });
+
+  // ブログの最新記事の日付だけを使っていたので、タイトルを変えてもホームの更新日が古いままだった
+  it("サイトマップ：ホームの更新日は、タイトルを変えた日（2026-12-23）より前にならない", () => {
+    const lastmod = read("public/sitemap.xml").split(`<loc>${SITE_URL}/</loc>`)[1]?.match(/<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/)?.[1];
+    expect(lastmod, "サイトマップにホームがない").toBeDefined();
+    expect(lastmod! >= "2026-12-23", `ホームの更新日が ${lastmod}`).toBe(true);
   });
 
   it("index.html：Lovable が足した重複タグ（og・twitter の2つ目と、プレビュー画面の画像）がない", () => {
