@@ -3,17 +3,11 @@ import { Link } from "react-router-dom";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useT } from "@/i18n/LanguageContext";
 import { trackCtaClick } from "@/lib/analytics";
-import { PILATES_TRIAL_PAGE } from "@/lib/booking";
 
-// 予約ボタンは、ふだんは体験トレーニングの予約。ページによって予約先を変えたいときは cta を渡す
-// （例：マシンピラティス体験のページでは、ピラティス体験の予約ページにする）。計測の location は「cta.location_desktop」などになる。
-type Props = { cta?: { url: string; label: string; location: string } };
-
-const Header = ({ cta }: Props = {}) => {
+const Header = () => {
   const { lang, t } = useT();
-  const ctaUrl = cta?.url ?? "https://app.kyoto-salute.com/trial";
-  const ctaLabel = cta?.label ?? t.header.ctaBtn;
-  const ctaLocation = (where: string) => `${cta?.location ?? "header"}_${where}`;
+  const ctaUrl = "https://app.kyoto-salute.com/trial";
+  const ctaLabel = t.header.ctaBtn;
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [animateIn, setAnimateIn] = useState(false);
@@ -25,7 +19,6 @@ const Header = ({ cta }: Props = {}) => {
   const prefix = lang === "ja" ? "" : `/${lang === "zhTW" ? "zh-tw" : lang}`;
   const navItems = [
     { label: t.nav.features, href: `${prefix || ""}/#features` },
-    { label: t.nav.pilates, href: `${prefix || ""}/#pilates` },
     { label: t.nav.trainer, href: `${prefix || ""}/#trainer` },
     { label: t.nav.voice, href: `${prefix || ""}/#voice` },
     { label: t.nav.plan, href: `${prefix || ""}/#plan` },
@@ -34,8 +27,6 @@ const Header = ({ cta }: Props = {}) => {
     { label: t.nav.consultation, href: `${prefix || ""}/#consultation` },
   ];
   const mobileNavItems = [...navItems, { label: t.nav.blog, href: "/blog" }];
-  // スマホ・タブレットのメニューだけに足す（PC のメニューは1行に収めるため増やさない）。案内ページは日本語だけ
-  const drawerItems = lang === "ja" ? [...mobileNavItems, { label: "マシンピラティス体験", href: PILATES_TRIAL_PAGE }] : mobileNavItems;
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -146,7 +137,7 @@ const Header = ({ cta }: Props = {}) => {
             href={ctaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackCtaClick({ type: "trial", location: ctaLocation("desktop"), label: ctaLabel, url: ctaUrl, language: lang })}
+            onClick={() => trackCtaClick({ type: "trial", location: "header_desktop", label: ctaLabel, url: ctaUrl, language: lang })}
             className="gold-gradient px-5 py-2.5 text-sm font-medium text-white rounded-sm transition-opacity whitespace-nowrap"
           >
             {ctaLabel}
@@ -159,7 +150,7 @@ const Header = ({ cta }: Props = {}) => {
             href={ctaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackCtaClick({ type: "trial", location: ctaLocation("tablet"), label: ctaLabel, url: ctaUrl, language: lang })}
+            onClick={() => trackCtaClick({ type: "trial", location: "header_tablet", label: ctaLabel, url: ctaUrl, language: lang })}
             className="hidden md:inline-block gold-gradient px-4 py-2 text-sm font-medium text-white rounded-sm transition-opacity whitespace-nowrap"
           >
             {ctaLabel}
@@ -244,7 +235,7 @@ const Header = ({ cta }: Props = {}) => {
             </div>
 
             <nav className="flex-1 overflow-y-auto px-6 pb-4">
-              {drawerItems.map((item, i) => (
+              {mobileNavItems.map((item, i) => (
                 <a
                   key={item.href}
                   href={item.href}
@@ -269,7 +260,7 @@ const Header = ({ cta }: Props = {}) => {
                     opacity: animateIn ? 1 : 0,
                     transform: animateIn ? "translateX(0)" : "translateX(12px)",
                     transition: itemTransition,
-                    transitionDelay: reduceMotion || !animateIn ? "0ms" : `${120 + drawerItems.length * 55}ms`,
+                    transitionDelay: reduceMotion || !animateIn ? "0ms" : `${120 + mobileNavItems.length * 55}ms`,
                   }}
                 >
                   日本語サイトへ
@@ -282,7 +273,7 @@ const Header = ({ cta }: Props = {}) => {
                 href={ctaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => { trackCtaClick({ type: "trial", location: ctaLocation("mobile"), label: ctaLabel, url: ctaUrl, language: lang }); closeDrawer(); }}
+                onClick={() => { trackCtaClick({ type: "trial", location: "header_mobile", label: ctaLabel, url: ctaUrl, language: lang }); closeDrawer(); }}
                 className="block text-center gold-gradient px-5 py-3 text-sm font-medium text-white rounded-sm"
               >
                 {ctaLabel}

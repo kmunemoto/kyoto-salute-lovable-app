@@ -69,7 +69,7 @@ const TrainerSection = () => {
                   <div className="flex flex-col lg:flex-row items-center gap-12">
                     <div className="lg:w-2/5 w-full">
                       <div className="rounded-sm overflow-hidden">
-                        <img src={photo} alt={m.name} loading="lazy" className="w-full h-auto object-contain" />
+                        <img src={photo} alt={m.name} width={1174} height={1278} loading="lazy" className="w-full h-auto object-contain" />
                       </div>
                     </div>
                     <div className="lg:w-3/5 w-full">

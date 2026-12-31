@@ -32,7 +32,7 @@ const FeaturesSection = () => {
                     <div className="relative flex justify-center items-center py-8">
                       <div className="relative w-[240px] md:w-[280px] rounded-[2.5rem] border-[6px] border-foreground/80 bg-foreground/80 shadow-2xl overflow-hidden">
                         <div className="rounded-[2rem] overflow-hidden">
-                          <img src={m.image} alt={feature.title} loading="lazy" className="w-full h-auto object-cover" />
+                          <img src={m.image} alt={feature.title} width={828} height={1729} loading="lazy" className="w-full h-auto object-cover" />
                         </div>
                       </div>
                       <div className="absolute top-4 left-4 gold-gradient text-white px-3 py-1 text-xs font-medium rounded-sm font-body">Feature.{m.number}</div>

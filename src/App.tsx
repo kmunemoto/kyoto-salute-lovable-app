@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Suspense, lazy } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
@@ -20,7 +20,6 @@ const Terms = lazy(() => import("./pages/Terms.tsx"));
 const Tokusho = lazy(() => import("./pages/Tokusho.tsx"));
 const DropIn = lazy(() => import("./pages/DropIn.tsx"));
 const AreaPage = lazy(() => import("./pages/AreaPage.tsx"));
-const PilatesTrial = lazy(() => import("./pages/PilatesTrial.tsx"));
 const ReviewThanks = lazy(() => import("./pages/ReviewThanks.tsx"));
 
 const queryClient = new QueryClient();
@@ -46,7 +45,8 @@ const App = () => (
             <Route path="/tokusho" element={<Tokusho />} />
             <Route path="/drop-in" element={<DropIn />} />
             <Route path="/area/:slug" element={<LanguageProvider lang={"ja" as Lang}><AreaPage /></LanguageProvider>} />
-            <Route path="/pilates-trial" element={<LanguageProvider lang={"ja" as Lang}><PilatesTrial /></LanguageProvider>} />
+            {/* 2026-12-31 にやめた体験の案内ページ。SNS などに残っているリンクから来た人を、ホームへ送る */}
+            <Route path="/pilates-trial" element={<Navigate to="/" replace />} />
             <Route path="/review" element={<LanguageProvider lang={"ja" as Lang}><ReviewThanks /></LanguageProvider>} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
