@@ -36,8 +36,8 @@ const TestimonialsSection = () => {
           <h3 className="font-body text-center" style={{ fontSize: "20px", fontWeight: 700, color: "#2C2621", marginBottom: "24px" }}>{v.changesTitle}</h3>
           <div className="flex flex-col md:flex-row gap-6 justify-center items-center">
             {[
-              { src: dietChart, label: v.dietLabel },
-              { src: bodymakeChart, label: v.bodymakeLabel },
+              { src: dietChart, width: 827, height: 1653, label: v.dietLabel },
+              { src: bodymakeChart, width: 826, height: 1641, label: v.bodymakeLabel },
             ].map((img, i) => (
               <div key={i} className="w-full" style={{ maxWidth: "480px" }}>
                 <p className="font-body text-center" style={{ fontSize: "14px", fontWeight: 600, color: "#2C2621", marginBottom: "8px" }}>{img.label}</p>
@@ -47,7 +47,7 @@ const TestimonialsSection = () => {
                 <div className="relative flex justify-center items-center py-4">
                   <div className="relative w-[200px] md:w-[260px] rounded-[2.5rem] border-[6px] border-foreground/80 bg-foreground/80 shadow-2xl overflow-hidden">
                     <div className="overflow-hidden" style={{ borderRadius: "16px", boxShadow: "0 2px 12px rgba(0,0,0,0.06)", backgroundColor: "#FFFFFF" }}>
-                      <img src={img.src} alt={img.label} className="w-full" style={{ maxHeight: "500px", objectFit: "contain" }} loading="lazy" />
+                      <img src={img.src} alt={img.label} width={img.width} height={img.height} className="w-full" style={{ maxHeight: "500px", objectFit: "contain" }} loading="lazy" />
                     </div>
                   </div>
                 </div>
